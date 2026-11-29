@@ -30,7 +30,9 @@ export type Block =
   | { type: "link";  href: string; label: string }
   // A playable prototype from /public. height is the starting height in px; the frame then
   // resizes to fit the prototype. The caption gets an "Open full screen" link automatically.
-  | { type: "embed"; src: string; title: string; height: number; caption?: string };
+  | { type: "embed"; src: string; title: string; height: number; caption?: string }
+  // A car that crosses the screen from left to right when it comes into view (used to sign off the finale).
+  | { type: "car" };
 
 export interface Series {
   slug:    string;
@@ -419,6 +421,91 @@ export const EPISODES: Episode[] = [
       { type: "p", text: "Personal concept. Not affiliated with Formula 1 or Scuderia Ferrari." },
     ],
     nextUp: "The ghost car: one what-if, built only from real pit lane and lap times. What if Ferrari hadn't double stacked?",
+  },
+  {
+    slug:    "monaco-2022-ep-07-ghost-car",
+    kind:    "episode",
+    series:  "monaco-2022",
+    number:  7,
+    title:   "The ghost car",
+    date:    "2026-11-29",
+    summary: "What if Ferrari hadn't double stacked? A ghost Charles, built only from real data, takes Rosso's advice.",
+    tags:    ["F1", "What-if", "Data"],
+    thumb:   {
+      image: "/side-quests/monaco-2022/thumbs/ep07-ghost-car-thumb.jpg",
+      video: "/side-quests/monaco-2022/thumbs/ep07-ghost-car-thumb.mp4",
+    },
+    body: [
+      { type: "p", text: "In episode 5, Rosso made one call that was different from the day: don't double stack. Box Carlos at the end of lap 21, Charles a lap later. This episode tests it. The ghost is Charles on Rosso's plan. Every other car does exactly what it did on the day." },
+      { type: "embed", src: "/side-quests/monaco-2022/play/ep07-ghost-car.html", title: "The ghost car, Monaco 2022 episode 7", height: 1000, caption: "The ghost is the hollow red car. The box in the corner compares it with the real Charles." },
+      { type: "h2", text: "How the ghost is built" },
+      { type: "p", text: "I didn't want to invent a single number, so the ghost is stitched together from real ones:" },
+      { type: "list", items: [
+        "Up to lap 21, it's the real Charles.",
+        "Lap 21: it repeats his real lap 20 on inters, a 1:28.2. The track was drying, so if anything that's slow.",
+        "Lap 22: his real in-lap and pit stop, minus the 3.4 seconds he spent queuing behind Carlos. That makes it a 24.6 second stop, the same as Carlos's.",
+        "After the stop: Verstappen's real laps on new hards, from the same pit lane at the same moment. Same tyres, same track.",
+        "And one rule: nobody passes at Monaco, so the ghost never passes a real car. If it catches one, it waits.",
+      ] },
+      { type: "h2", text: "What happens" },
+      { type: "p", text: "The ghost pits at the end of lap 22, 1.9 seconds ahead of Verstappen, on the same lap as both Red Bulls. Ferrari's box is free. Red Bull's isn't: Verstappen queues behind Pérez and spends 26.9 seconds in the pit lane." },
+      { type: "p", text: "The ghost rejoins 4.1 seconds ahead of Verstappen, and level with Carlos, 0.3 seconds ahead on paper. The car already on track has the line into Sainte Dévote, so I've put Charles just behind him." },
+      { type: "quote", text: "On the day: P4. The ghost: P3." },
+      { type: "p", text: "Ferrari P2 and P3 instead of P2 and P4. Pérez still comes out ahead of both Ferraris, so it's still not a 1-2. Rosso was right about the double stack, and right that it wouldn't have won the race." },
+      { type: "h2", text: "What the ghost can't know" },
+      { type: "list", items: [
+        "What Red Bull would have done. With Charles still out on lap 22, they might have pitted Verstappen a lap earlier. That's the biggest thing a ghost can't model.",
+        "Whether Charles's inters would have lasted. Pérez's lasted six laps, and the ghost's only need four, so probably. But it's still a guess.",
+        "Who really wins the side by side at pit exit. I gave it to Carlos because he was already on track.",
+      ] },
+      { type: "p", text: "That's why it's a ghost, drawn hollow, and not a race result." },
+      { type: "p", text: "Personal concept. Not affiliated with Formula 1 or Scuderia Ferrari." },
+    ],
+    nextUp: "The finale: the whole race, stitched together, from the rain delay to the flag.",
+  },  {
+    slug:    "monaco-2022-ep-08-finale",
+    kind:    "episode",
+    series:  "monaco-2022",
+    number:  8,
+    title:   "Start to finish",
+    date:    "2026-12-06",
+    summary: "The finale. The whole of Monaco 2022 in one replay, from the rain delay to the chequered flag, with every call from the series along the way.",
+    tags:    ["F1", "Motion", "Data"],
+    thumb:   {
+      image: "/side-quests/monaco-2022/thumbs/ep08-finale-thumb.jpg",
+      video: "/side-quests/monaco-2022/thumbs/ep08-finale-thumb.mp4",
+    },
+    draft:   true, // remove this line on Sat Dec 6
+    body: [
+      { type: "p", text: "Seven episodes took Monaco 2022 apart one moment at a time. This one puts it back together: the whole race in one replay, about six minutes long, from the rain delay to the chequered flag." },
+      { type: "embed", src: "/side-quests/monaco-2022/play/ep08-finale.html", title: "Start to finish, Monaco 2022 episode 8", height: 1150, caption: "Pick a chapter to jump to it. Turn the ghost on to see Charles without the double stack." },
+      { type: "h2", text: "Eight chapters" },
+      { type: "list", items: [
+        "The rain delay: an hour and five minutes of waiting, told by the real race control messages.",
+        "The rolling start, behind the Safety Car, on full wets.",
+        "Charles leads, with Carlos second, while the track dries.",
+        "The pit cycle: inters, then slicks, the double stack, and Carlos stuck behind Latifi. This is where the race was decided.",
+        "Schumacher's crash, and the red flag. Red Bull fit new mediums. Ferrari keep their hards.",
+        "The restart, behind the Safety Car again.",
+        "The chase: Carlos gets within half a second of Pérez, and never closer.",
+        "The flag, on lap 64 of 77, when the two-hour limit runs out.",
+      ] },
+      { type: "p", text: "Five of the chapters link to the episode that tells them in detail." },
+      { type: "h2", text: "Why the speed changes" },
+      { type: "p", text: "Watching the real race takes two hours. This takes six minutes, so it can't play at one speed. It slows down for the laps that decided the race, down to 3 times real speed for the double stack. It speeds up for the long laps in between, and runs at 120 times for the 16 minutes the cars sat in the pit lane under the red flag. The chip in the corner always shows the current speed." },
+      { type: "h2", text: "So, could it have been a Ferrari 1-2?" },
+      { type: "p", text: "That was the question at the start of the series. After seven episodes, my answer is the same as Rosso's:" },
+      { type: "quote", text: "Not after lap 22." },
+      { type: "p", text: "From lap 24 to the flag, nobody in the top four changed places. Pérez won by 1.154 seconds. Carlos was second, Verstappen third, Charles fourth. Ferrari lost the race in the pit cycle, and every call after that only changed the gaps. The ghost from episode 7 shows the best case: Charles on Rosso's plan finishes third, not second, and still behind Pérez." },
+      { type: "h2", text: "What I learned" },
+      { type: "list", items: [
+        "Real data is never as clean as it looks. Lap 30 in the timing data lasts more than 20 minutes, because it includes the red flag, so I had to work out race progress from the cars' positions instead.",
+        "Slow is where the story is. Every episode got better when I found the 10 seconds that mattered and slowed them down.",
+        "A strategist you can argue with is more interesting than one that's always right. Rosso disagreed with Ferrari twice. The one call I could test helped, but not enough.",
+      ] },
+      { type: "p", text: "Thanks for following along. Personal concept. Not affiliated with Formula\u00a01 or Scuderia\u00a0Ferrari." },
+      { type: "car" },
+    ],
   },
 ];
 

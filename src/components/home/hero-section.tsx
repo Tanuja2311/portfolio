@@ -3,17 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { m, useReducedMotion } from "framer-motion";
-import { Mail, FileText } from "lucide-react";
-
-function LinkedInIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
+import { MailIcon, LinkedInIcon, FileTextIcon } from "@/components/icons";
 
 const CARDS = [
   {
@@ -62,9 +52,9 @@ const STATS = [
 ];
 
 const CONTACTS = [
-  { Icon: Mail,          label: "Email",    href: "mailto:tanuja375@gmail.com",                 external: false },
+  { Icon: MailIcon,      label: "Email",    href: "mailto:tanuja375@gmail.com",                 external: false },
   { Icon: LinkedInIcon,  label: "LinkedIn", href: "https://www.linkedin.com/in/tanujabodas23/", external: true  },
-  { Icon: FileText,      label: "Resume",   href: "/resume.pdf",                                external: true  },
+  { Icon: FileTextIcon,  label: "Resume",   href: "/resume.pdf",                                external: true  },
 ];
 
 // Per-element fade-and-slide-up for the left column
@@ -145,7 +135,7 @@ export function HeroSection() {
                     : {}
                   )}
                 >
-                  <Icon size={16} aria-hidden />
+                  <Icon />
                   <span>{label}</span>
                 </a>
               ))}

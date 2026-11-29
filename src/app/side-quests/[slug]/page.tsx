@@ -15,8 +15,10 @@ import {
   OG_IMAGES,
 } from "@/lib/side-quests";
 import { EmbedFrame } from "@/components/side-quests/embed-frame";
+import { FinishCar } from "@/components/side-quests/finish-car";
 import { EpisodeRow } from "@/components/side-quests/episode-row";
 import { Reveal } from "@/components/case-study/reveal";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 
 // One route for two kinds of page: /side-quests/<series slug> lists that series' episodes,
 // and /side-quests/<episode slug> is an episode. Series and episode slugs never overlap.
@@ -79,18 +81,20 @@ function BlockView({ block }: { block: Block }) {
           <figcaption className="sq-caption">
             {block.caption && <>{block.caption}{" "}</>}
             <a href={block.src} target="_blank" rel="noopener noreferrer" className="sq-link">
-              Open full screen&nbsp;&#8599;
+              Open full screen&nbsp;<ArrowUpRightIcon />
             </a>
           </figcaption>
         </figure>
       );
     case "quote":
       return <blockquote className="sq-quote">{block.text}</blockquote>;
+    case "car":
+      return <FinishCar />;
     case "link":
       return (
         <p className="sq-p">
           <a href={block.href} target="_blank" rel="noopener noreferrer" className="sq-link">
-            {block.label}&nbsp;&#8599;
+            {block.label}&nbsp;<ArrowUpRightIcon />
           </a>
         </p>
       );
@@ -103,7 +107,7 @@ function SeriesView({ series }: { series: Series }) {
 
   return (
     <main className="sq-page">
-      <Link href="/side-quests" className="sq-back">← All side quests</Link>
+      <Link href="/side-quests" className="sq-back"><ArrowLeftIcon /> All side quests</Link>
 
       <header className="sq-ep-header">
         <p className="sq-row-meta">
@@ -152,9 +156,9 @@ export default async function SideQuestPage({ params }: Props) {
   return (
     <main className="sq-page sq-page--episode">
       {series ? (
-        <Link href={`/side-quests/${series.slug}`} className="sq-back">← {series.title}</Link>
+        <Link href={`/side-quests/${series.slug}`} className="sq-back"><ArrowLeftIcon /> {series.title}</Link>
       ) : (
-        <Link href="/side-quests" className="sq-back">← All side quests</Link>
+        <Link href="/side-quests" className="sq-back"><ArrowLeftIcon /> All side quests</Link>
       )}
 
       <header className="sq-ep-header">
@@ -189,13 +193,13 @@ export default async function SideQuestPage({ params }: Props) {
         <nav className="sq-ep-nav" aria-label="More from this series">
           {prev ? (
             <Link href={`/side-quests/${prev.slug}`} className="sq-ep-nav-link">
-              <span className="sq-ep-nav-dir">← {episodeLabel(prev)}</span>
+              <span className="sq-ep-nav-dir"><ArrowLeftIcon /> {episodeLabel(prev)}</span>
               <span>{prev.title}</span>
             </Link>
           ) : <span />}
           {next && (
             <Link href={`/side-quests/${next.slug}`} className="sq-ep-nav-link sq-ep-nav-link--next">
-              <span className="sq-ep-nav-dir">{episodeLabel(next)} →</span>
+              <span className="sq-ep-nav-dir">{episodeLabel(next)} <ArrowRightIcon /></span>
               <span>{next.title}</span>
             </Link>
           )}

@@ -3657,3 +3657,47 @@ video {
   border-radius: 0;
   background: none;
 }
+
+/* ─── Line icons (src/components/icons.tsx) ─────────────────────────────
+   Replace text glyphs such as ↗ ← → ✓, which phones can draw as colour emoji.
+   Icons are 1em and use currentColor, so they follow each parent's size and colour. */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+/* Arrow wrappers become boxes so the hover transform (translate) applies to them */
+.nav-link-arrow,
+.footer-link-arrow,
+.feat-card-arrow,
+.sq-row-arrow,
+.about-timeline-arrow,
+.ai-check-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sq-back,
+.sq-ep-nav-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sq-ep-nav-link--next .sq-ep-nav-dir {
+  justify-content: flex-end;
+}
+
+/* Footer links stack left-aligned on phones instead of ragged right-aligned */
+@media (max-width: 767px) {
+  .footer-links {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .sq-ep-nav-link--next .sq-ep-nav-dir {
+    justify-content: flex-start;
+  }
+}

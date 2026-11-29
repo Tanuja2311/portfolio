@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/case-study/reveal";
 import { CaseImage } from "@/components/case-study/case-image";
 import { StaggerContainer, StaggerItem } from "@/components/stagger";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title:       "About",
@@ -119,7 +120,7 @@ export default function AboutPage() {
                       >
                         {entry.company}
                         <span className="about-timeline-arrow" aria-hidden>
-                          ↗
+                          <ArrowUpRightIcon />
                         </span>
                       </Link>
                       <span className="about-timeline-role">{entry.role}</span>

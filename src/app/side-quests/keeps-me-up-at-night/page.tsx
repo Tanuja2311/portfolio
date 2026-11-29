@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { QUESTIONS, formatDate, OG_IMAGES } from "@/lib/side-quests";
 import { Reveal } from "@/components/case-study/reveal";
+import { ArrowLeftIcon } from "@/components/icons";
 
 const DESCRIPTION =
   "Questions Tanuja Bodas can't stop thinking about, about design, mentoring, and the English language. Added to over time.";
@@ -20,7 +21,7 @@ export default function KeepsMeUpPage() {
 
   return (
     <main className="sq-page sq-page--episode">
-      <Link href="/side-quests" className="sq-back">← All side quests</Link>
+      <Link href="/side-quests" className="sq-back"><ArrowLeftIcon /> All side quests</Link>
 
       <header className="sq-ep-header">
         <p className="sq-kicker">Always open</p>

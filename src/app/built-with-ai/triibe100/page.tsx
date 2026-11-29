@@ -5,6 +5,7 @@ import { CaseStudySummary }    from "@/components/case-study/summary";
 import { CsScrollLinks }       from "@/components/case-study/scroll-links";
 import { ScrollReveal }        from "@/components/scroll-reveal";
 import { ScrollToTop }         from "@/components/ScrollToTop";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 const SECTIONS = [
   { id: "overview",      label: "Overview"      },
@@ -72,7 +73,7 @@ export default function Triibe100Page() {
             rel="noopener noreferrer"
             className="cs-live-link"
           >
-            View the live list &#8599;
+            View the live list <ArrowUpRightIcon />
           </a>
         ),
         subtitle: "Designed, art-directed, and built by me, with AI.",
@@ -325,7 +326,7 @@ export default function Triibe100Page() {
                     rel="noopener noreferrer"
                     className="cs-live-link"
                   >
-                    triibe.org/100 &#8599;
+                    triibe.org/100 <ArrowUpRightIcon />
                   </a>
                 </span>
               </div>

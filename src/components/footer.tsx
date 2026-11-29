@@ -1,3 +1,5 @@
+import { ArrowUpRightIcon } from "@/components/icons";
+
 const SOCIAL_LINKS = [
   { href: "mailto:tanuja375@gmail.com",                        label: "Email" },
   { href: "https://www.linkedin.com/in/tanujabodas23/",        label: "LinkedIn" },
@@ -28,7 +30,7 @@ export function Footer() {
                   >
                     {label}
                     {!href.startsWith("mailto") && (
-                      <span className="footer-link-arrow" aria-hidden>↗</span>
+                      <span className="footer-link-arrow" aria-hidden><ArrowUpRightIcon /></span>
                     )}
                   </a>
                 </li>

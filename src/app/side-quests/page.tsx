@@ -4,6 +4,7 @@ import { getAllSeries, getDrops, QUESTIONS, OG_IMAGES } from "@/lib/side-quests"
 import { EpisodeRow } from "@/components/side-quests/episode-row";
 import { SeriesCard } from "@/components/side-quests/series-card";
 import { Reveal } from "@/components/case-study/reveal";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 const DESCRIPTION =
   "Side Quests by Tanuja Bodas: weekend side projects, published on F1 race weekends. Half-done is allowed.";
@@ -72,7 +73,7 @@ export default function SideQuestsPage() {
               {`${QUESTIONS.length} questions I can't stop thinking about. Some about design, some about why English is like this.`}
             </span>
           </span>
-          <span className="sq-row-arrow" aria-hidden>↗</span>
+          <span className="sq-row-arrow" aria-hidden><ArrowUpRightIcon /></span>
         </Link>
       </section>
     </main>

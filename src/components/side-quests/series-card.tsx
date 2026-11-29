@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { type Series, getSeriesEpisodes, formatDate } from "@/lib/side-quests";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 // One card per series on the Side Quests page and the home page. Its episodes live on the
 // series page (/side-quests/<series slug>), so more series can sit side by side here.
@@ -25,7 +26,7 @@ export function SeriesCard({ series }: { series: Series }) {
           <span>{latest.nextUp}</span>
         </span>
       )}
-      <span className="sq-row-arrow" aria-hidden>↗</span>
+      <span className="sq-row-arrow" aria-hidden><ArrowUpRightIcon /></span>
     </Link>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import type { ImageProps } from "next/image";
 import { m } from "framer-motion";
+import { ImageIcon } from "@/components/icons";
 
 type Props = Omit<ImageProps, "onError" | "onLoad"> & {
   description?: string;
@@ -29,7 +30,7 @@ export function CaseImage({ src, alt, description, className, noCurtain = false,
     return (
       <>
         <div className="img-ph" role="img" aria-label={description ?? String(alt)}>
-          <span className="img-ph-icon" aria-hidden>⬚</span>
+          <span className="img-ph-icon" aria-hidden><ImageIcon /></span>
           <span className="img-ph-label">{description ?? String(alt)}</span>
           <span className="img-ph-hint">Mockup coming soon</span>
         </div>

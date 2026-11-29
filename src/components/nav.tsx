@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SIDE_QUESTS_LIVE } from "@/lib/side-quests";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 // Side Quests appears on launch day (SIDE_QUESTS_LIVE), and always in `npm run dev` so it can be checked.
 const SHOW_SIDE_QUESTS = SIDE_QUESTS_LIVE || process.env.NODE_ENV === "development";
@@ -84,7 +85,7 @@ export function Nav() {
                     <a href={href} target="_blank" rel="noopener noreferrer" download="Tanuja-Bodas-Resume.pdf"
                       className="nav-link" aria-label={`${label} (opens in new tab)`}>
                       {label}
-                      <span className="nav-link-arrow" aria-hidden>↗</span>
+                      <span className="nav-link-arrow" aria-hidden><ArrowUpRightIcon /></span>
                     </a>
                   ) : (
                     <Link href={href}
@@ -105,7 +106,7 @@ export function Nav() {
               aria-label="Book a call (opens in new tab)"
             >
               Book a call
-              <span className="nav-link-arrow" aria-hidden>↗</span>
+              <span className="nav-link-arrow" aria-hidden><ArrowUpRightIcon /></span>
             </a>
 
             {/* Mobile hamburger */}
@@ -146,7 +147,7 @@ export function Nav() {
                       aria-label={`${label} (opens in new tab)`}
                       onClick={() => setIsOpen(false)}>
                       {label}
-                      <span className="nav-link-arrow" aria-hidden>↗</span>
+                      <span className="nav-link-arrow" aria-hidden><ArrowUpRightIcon /></span>
                     </a>
                   ) : (
                     <Link href={href}
@@ -172,7 +173,7 @@ export function Nav() {
                   onClick={() => setIsOpen(false)}
                 >
                   Book a call
-                  <span className="nav-link-arrow" aria-hidden>↗</span>
+                  <span className="nav-link-arrow" aria-hidden><ArrowUpRightIcon /></span>
                 </a>
               </motion.li>
             </ul>

@@ -6,6 +6,7 @@ import { ScrollReveal }     from "@/components/scroll-reveal";
 import { ScrollToTop }      from "@/components/ScrollToTop";
 import { TestingCollapsible }      from "@/components/case-study/testing-collapsible";
 import { DesignSystemCarousel }    from "@/components/case-study/design-system-carousel";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title:       "UrbanPark",
@@ -227,7 +228,7 @@ export default function UrbanParkCaseStudy() {
                 rel="noopener noreferrer"
                 className="cs-live-link"
               >
-                View Figma design system &#8599;
+                View Figma design system <ArrowUpRightIcon />
               </a>
             </div>
             <p className="cs-section-body">

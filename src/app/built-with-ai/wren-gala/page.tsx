@@ -5,6 +5,7 @@ import { CsScrollLinks }    from "@/components/case-study/scroll-links";
 import { ScrollReveal }     from "@/components/scroll-reveal";
 import { ScrollToTop }      from "@/components/ScrollToTop";
 import { CaseImage }        from "@/components/case-study/case-image";
+import { ArrowDownIcon, ArrowUpRightIcon, CheckIcon, CrossIcon } from "@/components/icons";
 
 const SECTIONS = [
   { id: "context",    label: "Context"    },
@@ -45,7 +46,7 @@ export default function WrenGalaPage() {
             rel="noopener noreferrer"
             className="cs-live-link"
           >
-            View live site &#8599;
+            View live site <ArrowUpRightIcon />
           </a>
         ),
         subtitle:   "A luxury charity gala website for a historic London church, designed and shipped in under two weeks using AI-assisted development.",
@@ -199,19 +200,19 @@ export default function WrenGalaPage() {
                   </p>
                   <ul className="ai-phase-checks">
                     <li className="ai-check ai-check--pro">
-                      <span className="ai-check-icon">&#10003;</span>
+                      <span className="ai-check-icon"><CheckIcon /></span>
                       Fast layout generation and design token fidelity
                     </li>
                     <li className="ai-check ai-check--pro">
-                      <span className="ai-check-icon">&#10003;</span>
+                      <span className="ai-check-icon"><CheckIcon /></span>
                       Good starting point for structure and content hierarchy
                     </li>
                     <li className="ai-check ai-check--con">
-                      <span className="ai-check-icon">&#10007;</span>
+                      <span className="ai-check-icon"><CrossIcon /></span>
                       No animation, responsiveness, or interaction support
                     </li>
                     <li className="ai-check ai-check--con">
-                      <span className="ai-check-icon">&#10007;</span>
+                      <span className="ai-check-icon"><CrossIcon /></span>
                       Useful as a starting point, not a production tool
                     </li>
                   </ul>
@@ -219,7 +220,7 @@ export default function WrenGalaPage() {
                 </div>
               </div>
 
-              <div className="ai-arrow" aria-hidden>&#8595;</div>
+              <div className="ai-arrow" aria-hidden><ArrowDownIcon /></div>
 
               <div className="ai-phase">
                 <div className="ai-phase-header">
@@ -235,19 +236,19 @@ export default function WrenGalaPage() {
                   </p>
                   <ul className="ai-phase-checks">
                     <li className="ai-check ai-check--pro">
-                      <span className="ai-check-icon">&#10003;</span>
+                      <span className="ai-check-icon"><CheckIcon /></span>
                       Polished, animated output that felt production-ready
                     </li>
                     <li className="ai-check ai-check--pro">
-                      <span className="ai-check-icon">&#10003;</span>
+                      <span className="ai-check-icon"><CheckIcon /></span>
                       Natural language to interaction: fast iteration loop
                     </li>
                     <li className="ai-check ai-check--con">
-                      <span className="ai-check-icon">&#10007;</span>
+                      <span className="ai-check-icon"><CrossIcon /></span>
                       Cost model didn&rsquo;t make sense for a tight client budget
                     </li>
                     <li className="ai-check ai-check--con">
-                      <span className="ai-check-icon">&#10007;</span>
+                      <span className="ai-check-icon"><CrossIcon /></span>
                       Pricing prohibitive for the project scope
                     </li>
                   </ul>
@@ -255,7 +256,7 @@ export default function WrenGalaPage() {
                 </div>
               </div>
 
-              <div className="ai-arrow" aria-hidden>&#8595;</div>
+              <div className="ai-arrow" aria-hidden><ArrowDownIcon /></div>
 
               <div className="ai-phase ai-phase--final">
                 <div className="ai-phase-header">
@@ -272,23 +273,23 @@ export default function WrenGalaPage() {
                   </p>
                   <ul className="ai-phase-checks">
                     <li className="ai-check ai-check--pro">
-                      <span className="ai-check-icon">&#10003;</span>
+                      <span className="ai-check-icon"><CheckIcon /></span>
                       Full control over every decision
                     </li>
                     <li className="ai-check ai-check--pro">
-                      <span className="ai-check-icon">&#10003;</span>
+                      <span className="ai-check-icon"><CheckIcon /></span>
                       No per-generation cost beyond subscription
                     </li>
                     <li className="ai-check ai-check--pro">
-                      <span className="ai-check-icon">&#10003;</span>
+                      <span className="ai-check-icon"><CheckIcon /></span>
                       Production-ready output, deployable to Vercel
                     </li>
                     <li className="ai-check ai-check--pro">
-                      <span className="ai-check-icon">&#10003;</span>
+                      <span className="ai-check-icon"><CheckIcon /></span>
                       Zero hand-typed code, shipped in under two weeks
                     </li>
                   </ul>
-                  <div className="ai-phase-verdict ai-phase-verdict--final">Final workflow &#10003;</div>
+                  <div className="ai-phase-verdict ai-phase-verdict--final">Final workflow <CheckIcon /></div>
                 </div>
               </div>
 
@@ -732,7 +733,7 @@ export default function WrenGalaPage() {
                 rel="noopener noreferrer"
                 className="cs-live-link"
               >
-                View live site: wrengala.org &#8599;
+                View live site: wrengala.org <ArrowUpRightIcon />
               </a>
             </div>
           </ScrollReveal>

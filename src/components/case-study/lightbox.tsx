@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { CaseImage } from "@/lib/case-studies";
+import { ArrowLeftIcon, ArrowRightIcon, CloseIcon } from "@/components/icons";
 
 interface LightboxProps {
   images: CaseImage[];
@@ -85,14 +86,14 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
             onClick={(e) => { e.stopPropagation(); go("left"); }}
             aria-label="Previous image"
           >
-            ←
+            <ArrowLeftIcon />
           </button>
           <button
             className="lb-btn lb-btn--next"
             onClick={(e) => { e.stopPropagation(); go("right"); }}
             aria-label="Next image"
           >
-            →
+            <ArrowRightIcon />
           </button>
         </>
       )}
@@ -103,7 +104,7 @@ export function Lightbox({ images, initialIndex, onClose }: LightboxProps) {
         onClick={onClose}
         aria-label="Close"
       >
-        ✕
+        <CloseIcon />
       </button>
 
       {/* Counter */}

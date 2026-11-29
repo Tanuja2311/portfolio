@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import type { CaseImage } from "@/lib/case-studies";
 import { Lightbox } from "./lightbox";
+import { ExpandIcon } from "@/components/icons";
 
 export function ImageGrid({ images }: { images: CaseImage[] }) {
   const [lbIndex, setLbIndex] = useState<number | null>(null);
@@ -28,7 +29,7 @@ export function ImageGrid({ images }: { images: CaseImage[] }) {
             {img.caption && (
               <span className="cs-img-caption">{img.caption}</span>
             )}
-            <span className="cs-img-zoom" aria-hidden>⤢</span>
+            <span className="cs-img-zoom" aria-hidden><ExpandIcon /></span>
           </button>
         ))}
       </div>

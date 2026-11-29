@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 interface Props {
   project: Project;
@@ -78,7 +79,7 @@ export function FeaturedCard({ project, index }: Props) {
           </div>
         </div>
 
-        <span className="feat-card-arrow" aria-hidden>↗</span>
+        <span className="feat-card-arrow" aria-hidden><ArrowUpRightIcon /></span>
       </div>
     </Link>
   );

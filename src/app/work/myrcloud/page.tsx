@@ -6,6 +6,7 @@ import { ScrollReveal }     from "@/components/scroll-reveal";
 import { ScrollToTop }      from "@/components/ScrollToTop";
 import { MetricCard }       from "@/components/case-study/metric-card";
 import { CaseImage }        from "@/components/case-study/case-image";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 const SECTIONS = [
   { id: "challenge", label: "Challenge" },
@@ -49,7 +50,7 @@ export default function MyRCloudCaseStudy() {
             rel="noopener noreferrer"
             className="cs-live-link"
           >
-            View Prototype &#8599;
+            View Prototype <ArrowUpRightIcon />
           </a>
         ),
         subtitle:   "Designing a recruitment marketplace from scratch, replacing a Google Sheets operation with a multi-sided platform serving 100+ clients and 600+ recruiting partners.",
@@ -598,7 +599,7 @@ export default function MyRCloudCaseStudy() {
               className="cs-live-link"
               style={{ fontSize: "1rem" }}
             >
-              View Prototype &#8599;
+              View Prototype <ArrowUpRightIcon />
             </a>
           </div>
         </ScrollReveal>

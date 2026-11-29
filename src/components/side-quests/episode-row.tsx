@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { type Episode, episodeLabel, formatDate, getSeries } from "@/lib/side-quests";
 import { EpisodeThumb } from "@/components/side-quests/episode-thumb";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 // showSeries: false on a series page, where the series name would just repeat.
 export function EpisodeRow({ episode, showSeries = true }: { episode: Episode; showSeries?: boolean }) {
@@ -28,7 +29,7 @@ export function EpisodeRow({ episode, showSeries = true }: { episode: Episode; s
         </span>
       )}
 
-      <span className="sq-row-arrow" aria-hidden>↗</span>
+      <span className="sq-row-arrow" aria-hidden><ArrowUpRightIcon /></span>
     </Link>
   );
 }

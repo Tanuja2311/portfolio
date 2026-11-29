@@ -6,6 +6,7 @@ import { Reveal }        from "@/components/case-study/reveal";
 import Link              from "next/link";
 import { SIDE_QUESTS_LIVE, getAllSeries } from "@/lib/side-quests";
 import { SeriesCard }    from "@/components/side-quests/series-card";
+import { ArrowUpRightIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: { absolute: "Tanuja Bodas | Senior Product Designer & Builder" },
@@ -160,7 +161,7 @@ export default function HomePage() {
 
             <Reveal>
               <Link href="/side-quests" className="sq-home-more">
-                See all side quests ↗
+                See all side quests <ArrowUpRightIcon />
               </Link>
             </Reveal>
           </div>
