@@ -475,7 +475,6 @@ export const EPISODES: Episode[] = [
       image: "/side-quests/monaco-2022/thumbs/ep08-finale-thumb.jpg",
       video: "/side-quests/monaco-2022/thumbs/ep08-finale-thumb.mp4",
     },
-    draft:   true, // remove this line on Sat Dec 6
     body: [
       { type: "p", text: "Seven episodes took Monaco 2022 apart one moment at a time. This one puts it back together: the whole race in one replay, about six minutes long, from the rain delay to the chequered flag." },
       { type: "embed", src: "/side-quests/monaco-2022/play/ep08-finale.html", title: "Start to finish, Monaco 2022 episode 8", height: 1150, caption: "Pick a chapter to jump to it. Turn the ghost on to see Charles without the double stack." },
