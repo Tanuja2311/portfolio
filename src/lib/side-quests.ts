@@ -77,7 +77,7 @@ export const SERIES: Series[] = [
     slug:    "monaco-2022",
     title:   "Monaco 2022",
     tagline: "One race, rebuilt from Ferrari's pit wall with real data and interface motion. Could it have been a Ferrari 1-2?",
-    status:  "running",
+    status:  "wrapped",
   },
 ];
 
