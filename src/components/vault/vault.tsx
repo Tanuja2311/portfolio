@@ -1,18 +1,20 @@
-import { isUnlocked } from "@/lib/vault";
+import { viewer } from "@/lib/vault";
 import { UnlockForm } from "./unlock-form";
 
 /** Renders children only for visitors who unlocked with CASE_PASSWORD. */
-export async function Vault({ project, slug, expired, children }: { project: string; slug: string; expired?: boolean; children: React.ReactNode }) {
-  if (await isUnlocked()) return <>{children}</>;
+export async function Vault({ project, slug, notice, children }: { project: string; slug: string; notice?: string; children: React.ReactNode }) {
+  const v = await viewer();
+  if (v.status === "in") return <>{children}</>;
+  const removed = v.status === "removed" || notice === "removed";
   return (
     <section className="vault wrap">
       <div className="vcard">
         <div className="vlock" aria-hidden="true">🔒</div>
         <div className="lab">Full version · real screens</div>
         <h1>The unblurred <em>{project}.</em></h1>
-        {expired && <p className="verr" role="alert">That link has expired. Pop your email in again for a fresh one.</p>}
+        {removed ? <p className="verr" role="alert">Your access to this case study has been removed.</p> : notice === "expired" && <p className="verr" role="alert">That link has expired. Pop your email in again for a fresh one.</p>}
         <p className="body">This version shows the real product, shared with ZingHR&apos;s permission. Leave your email and I&apos;ll send you a personal link to it.</p>
-        <UnlockForm project={project} slug={slug} />
+        {!removed && <UnlockForm project={project} slug={slug} />}
       </div>
     </section>
   );

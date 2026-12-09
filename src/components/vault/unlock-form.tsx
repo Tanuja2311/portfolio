@@ -45,6 +45,7 @@ export function UnlockForm({ project, slug }: { project: string; slug: string })
     </form>
   ) : (
     <form action={pAction} className="vform">
+      <input type="hidden" name="project" value={project} />
       <label htmlFor="vpw">Password</label>
       <div className="vrow">
         <input id="vpw" name="password" type="password" autoComplete="off" required aria-invalid={!!pState.error} aria-describedby={pState.error ? "verr" : undefined} />
