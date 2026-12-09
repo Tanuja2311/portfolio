@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Real case study screens live outside /public and ship only with the gated route.
+  outputFileTracingIncludes: {
+    "/api/vault/[...path]": ["./private/vault/**/*"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
