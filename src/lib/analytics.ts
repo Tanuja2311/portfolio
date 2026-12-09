@@ -7,7 +7,8 @@
 //   do_not_open         the "Do not open" case file is opened { project }
 //   book_call           "Book a call" / "say hey" clicked  { location }
 //   resume_download     resume link clicked               { location }
-//   vault_unlock        full case study unlocked with the password { project }
+//   vault_request       visitor asked for a personal link   { project }
+//   vault_unlock        full case study unlocked with the password { project, method }
 
 type Params = Record<string, string | number | boolean>;
 

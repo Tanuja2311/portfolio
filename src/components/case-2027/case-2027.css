@@ -446,3 +446,8 @@ body:has(.cs27) { padding-top: 0; background: #f2eee6; color: #151515; line-heig
 .cs27 .vask a { color: var(--accent); }
 .cs27 .vimg { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); display: block; }
 @media (max-width: 520px) { .cs27 .vrow { flex-direction: column; } }
+.cs27 .vhint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.cs27 .vswitch { display: inline-block; margin-top: 18px; background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cs27 .vsent { margin-top: 22px; padding: 18px; border-radius: 14px; background: #e9eefc; font-size: 15px; line-height: 1.5; }
+.cs27 .vsent .vswitch { display: block; margin-top: 12px; }
+.cs27 .vhp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

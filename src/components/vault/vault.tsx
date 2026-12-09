@@ -2,7 +2,7 @@ import { isUnlocked } from "@/lib/vault";
 import { UnlockForm } from "./unlock-form";
 
 /** Renders children only for visitors who unlocked with CASE_PASSWORD. */
-export async function Vault({ project, children }: { project: string; children: React.ReactNode }) {
+export async function Vault({ project, slug, expired, children }: { project: string; slug: string; expired?: boolean; children: React.ReactNode }) {
   if (await isUnlocked()) return <>{children}</>;
   return (
     <section className="vault wrap">
@@ -10,9 +10,9 @@ export async function Vault({ project, children }: { project: string; children: 
         <div className="vlock" aria-hidden="true">🔒</div>
         <div className="lab">Full version · real screens</div>
         <h1>The unblurred <em>{project}.</em></h1>
-        <p className="body">This version shows the real product, shared with ZingHR&apos;s permission. It&apos;s password protected to keep it out of search engines and public links.</p>
-        <UnlockForm project={project} />
-        <p className="vask">No password? <a href="mailto:tanuja375@gmail.com?subject=Password%20for%20the%20full%20case%20study">Ask me</a> and I&apos;ll send it over.</p>
+        {expired && <p className="verr" role="alert">That link has expired. Pop your email in again for a fresh one.</p>}
+        <p className="body">This version shows the real product, shared with ZingHR&apos;s permission. Leave your email and I&apos;ll send you a personal link to it.</p>
+        <UnlockForm project={project} slug={slug} />
       </div>
     </section>
   );

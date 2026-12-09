@@ -15,13 +15,15 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]/full"
   return { title: c ? `${c.title} (full version)` : "Not found", robots: { index: false, follow: false } };
 }
 
-export default async function FullCase({ params }: PageProps<"/work/[slug]/full">) {
-  const c = FULL_CASES[(await params).slug];
+export default async function FullCase({ params, searchParams }: PageProps<"/work/[slug]/full">) {
+  const { slug } = await params;
+  const c = FULL_CASES[slug];
+  const expired = (await searchParams).link === "expired";
   if (!c) notFound();
   const Body = c.Body;
   return (
     <CaseShell>
-      <Vault project={c.title}>
+      <Vault project={c.title} slug={slug} expired={expired}>
         <Body />
       </Vault>
     </CaseShell>
