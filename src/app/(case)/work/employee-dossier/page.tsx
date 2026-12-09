@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { CaseCover } from "@/components/case-2027/covers";
-import { CaseShell, DoNotOpen, NextProject } from "@/components/case-2027/chrome";
+import { CaseShell, NextProject } from "@/components/case-2027/chrome";
 import { ConfigScene, EditDemo } from "@/components/case-2027/ed-interactive";
 
 const DESCRIPTION =
@@ -176,16 +176,6 @@ export default function EmployeeDossier() {
           <p className="body">Next time I&apos;d push for structured usability testing with real client users after launch, not just reviews before it. And I&apos;d formalise the patterns this introduced, the section card with a pencil, the primary badges, bilingual stacking and the sidebar, into a library other modules could use. I documented the designs but never made them a system.</p>
         </div>
       </section>
-
-      <DoNotOpen
-        project="Employee Dossier"
-        slug="employee-dossier"
-        cuts={[
-          { name: "Tabbed navigation", why: "Great for one client. Broke for every configuration ZingHR actually ships.", visual: <span style={{ position: "relative", display: "block", width: "100%", aspectRatio: "16/10" }}><Image src={IMG("tabbed-exploration.png")} alt="" fill sizes="300px" style={{ objectFit: "cover" }} /></span> },
-          { name: "A lock on read-only sections", why: "A lock on your own profile looks like something's wrong. No pencil says enough." },
-          { name: "A language toggle", why: "It always hid one language. Auditors needed both at once." },
-        ]}
-      />
 
       <NextProject href="/work/urbanpark" title="UrbanPark" />
     </CaseShell>

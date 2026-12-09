@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CaseCover } from "@/components/case-2027/covers";
-import { CaseShell, DoNotOpen, NextProject } from "@/components/case-2027/chrome";
+import { CaseShell, NextProject } from "@/components/case-2027/chrome";
 import { DiaryHook, JuryModel, Groups } from "@/components/case-2027/rr-interactive";
 
 const DESCRIPTION =
@@ -158,16 +158,6 @@ export default function RewardsAndRecognition() {
           <p className="body">The jury model is the decision I&apos;m proudest of. It meant stepping outside the product to see how recognition works in the real world, then translating that into a permission structure that felt natural instead of technical.</p>
         </div>
       </section>
-
-      <DoNotOpen
-        project="Rewards & Recognition"
-        slug="rewards-recognition"
-        cuts={[
-          { name: "The CHRO does everything", why: "One person nominating and approving every award wouldn't scale across enterprise org structures." },
-          { name: "[Exploration name]", why: "[Why it got cut, in one honest line]" },
-          { name: "[Exploration name]", why: "[Why it got cut, in one honest line]" },
-        ]}
-      />
 
       <NextProject href="/work/myrcloud" title="MyRCloud" />
     </CaseShell>

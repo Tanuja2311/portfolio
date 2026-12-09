@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CaseCover } from "@/components/case-2027/covers";
-import { CaseShell, DoNotOpen, NextProject } from "@/components/case-2027/chrome";
+import { CaseShell, NextProject } from "@/components/case-2027/chrome";
 import { SystemStack, TrustBadge, Overstay } from "@/components/case-2027/up-interactive";
 
 const DESCRIPTION =
@@ -158,16 +158,6 @@ export default function UrbanPark() {
           <p className="body">The same discipline carried into enterprise work. HR tools are two-sided too: admins configure them and employees live with them. Rewards &amp; Recognition needed exactly that.</p>
         </div>
       </section>
-
-      <DoNotOpen
-        project="UrbanPark"
-        slug="urbanpark"
-        cuts={[
-          { name: "Homeowners who'd never rented", why: "Their answers were hypothetical. Right question, wrong people." },
-          { name: "One 'Verified' checkmark", why: "It said something was checked, not what. Three visible layers say exactly that." },
-          { name: "In-app navigation", why: "Renters already trust their maps app. It added complexity, not trust." },
-        ]}
-      />
 
       <NextProject href="/work/rewards-and-recognition" title="Rewards & Recognition" />
     </CaseShell>
