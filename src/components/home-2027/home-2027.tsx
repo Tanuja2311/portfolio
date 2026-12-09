@@ -15,7 +15,7 @@ import "./home-2027.css";
 const CALENDLY = "https://calendly.com/tanuja375/30min";
 
 const WORK = [
-  { title: "Rewards & Recognition", tag: "ZingHR · Enterprise HR", headline: "Built a scalable award management system for enterprise HR teams.", href: "/work/rewards-and-recognition", img: "/images/rewards-recognition/hero.png", slug: "rewards-recognition" },
+  { title: "Rewards & Recognition", tag: "ZingHR · Enterprise HR", headline: "Turned 13 years of one admin's diary into a system anyone can run.", href: "/work/rewards-and-recognition", img: "/images/rewards-recognition/hero.png", slug: "rewards-recognition" },
   { title: "MyRCloud", tag: "Recruitment marketplace", headline: "Recruitment marketplace replacing Google Sheets for 600+ partners.", href: "/work/myrcloud", img: "/images/myrcloud/hero.png", slug: "myrcloud" },
   { title: "Employee Dossier", tag: "Enterprise HR · Redesign", headline: "Redesigned ZingHR's employee record into a single, scannable page.", href: "/work/employee-dossier", img: "/images/employee-dossier/hero.png", slug: "employee-dossier" },
   { title: "UrbanPark", tag: "Marketplace · MS thesis", headline: "A driveway rental platform designed around what homeowners actually fear.", href: "/work/urbanpark", img: "/images/urbanpark/hero.jpg", slug: "urbanpark" },
