@@ -275,3 +275,71 @@ body:has(.cs27) { padding-top: 0; background: #f2eee6; color: #151515; line-heig
 .cs27 .jstage.v .jnode .ring { margin: 0; flex: none; }
 .cs27 .jstage.v .jnode small { font-size: 10.5px; }
 @media (max-width: 760px) { .cs27 .journey .funnel { grid-template-columns: repeat(5, minmax(0,1fr)) !important; gap: 4px; } .cs27 .journey .funnel div { padding: 6px; } .cs27 .journey .funnel small { font-size: 7.5px; letter-spacing: .04em; } .cs27 .journey .funnel b { font-size: 18px; } .cs27 .journey .cap p { font-size: 24px; } }
+
+/* ================= Employee Dossier ================= */
+/* Configurability scene: tabs vs one page */
+.cs27 .config { height: 320vh; position: relative; }
+.cs27 .config .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4vh; }
+.cs27 .config .cap { text-align: center; min-height: 2.4em; position: relative; width: 100%; }
+.cs27 .config .cap p { position: absolute; left: 0; right: 0; top: 0; margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 52px); letter-spacing: -.03em; line-height: 1.05; transition: opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+.cs27 .config .cap p em { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--accent); }
+.cs27 .config .cap p.off { opacity: 0; transform: translateY(14px); }
+.cs27 .mocks { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 28px; }
+.cs27 .mock { position: relative; }
+.cs27 .mock .k { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+.cs27 .mock .k b { font-weight: 500; }
+.cs27 .mock .k b.bad { color: var(--stamp); } .cs27 .mock .k b.good { color: var(--accent); }
+.cs27 .screen { position: relative; height: 300px; border-radius: 14px; background: #fff; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 20px 50px rgba(20,20,40,.1); }
+.cs27 .screen .hdr { height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #efeae0; }
+.cs27 .screen .av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--soft)); flex: none; }
+.cs27 .screen .ln { height: 7px; border-radius: 4px; background: #e6e0d4; }
+.cs27 .tabsrow { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #efeae0; white-space: nowrap; position: relative; }
+.cs27 .tabsrow .t { flex: none; width: 66px; height: 24px; border-radius: 7px; background: #f1ede5; font-size: 10px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.cs27 .tabsrow .t.on { background: var(--ink); color: #fff; }
+.cs27 .tabsrow .t.over { background: color-mix(in srgb, var(--stamp) 14%, #fff); color: var(--stamp); outline: 1.5px dashed var(--stamp); }
+.cs27 .tabbody { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.cs27 .field { display: grid; grid-template-columns: 70px 1fr; gap: 8px; align-items: center; }
+.cs27 .empty { position: absolute; left: 12px; right: 12px; bottom: 12px; top: 150px; border: 1.5px dashed var(--stamp); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--hand); font-size: 20px; color: var(--stamp); transition: opacity .4s ease; }
+.cs27 .flag { position: absolute; right: 10px; top: 62px; font-family: var(--hand); font-size: 18px; color: var(--stamp); background: #fff; padding: 0 6px; transition: opacity .4s ease; }
+.cs27 .chipsrow { display: flex; gap: 5px; padding: 9px 12px; border-bottom: 1px solid #efeae0; overflow: hidden; white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.cs27 .chipsrow span { flex: none; font-size: 9.5px; padding: 4px 8px; border-radius: 999px; background: #f1ede5; color: var(--muted); }
+.cs27 .scrollview { position: absolute; left: 0; right: 0; top: 98px; bottom: 0; overflow: hidden; }
+.cs27 .scrollview .inner { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; will-change: transform; }
+.cs27 .scard { border: 1px solid #efeae0; border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+.cs27 .scard .tt { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; }
+.cs27 .scard .tt i { font-style: normal; color: var(--accent); font-size: 11px; }
+.cs27 .count { margin-top: 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.cs27 .count b { font-family: var(--display); font-weight: 800; font-size: 28px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* Edit demo: before vs after */
+.cs27 .editdemo { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.cs27 .editdemo .bar4 { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.cs27 .editdemo .gtabs { margin: 0; }
+.cs27 .editdemo .role-sel { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.cs27 .editdemo .role-sel button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; color: var(--ink); }
+.cs27 .editdemo .role-sel button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cs27 .page { position: relative; height: 330px; border-radius: 14px; background: #fff; border: 1px solid var(--line); overflow: hidden; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.cs27 .sec { border: 1px solid #efeae0; border-radius: 10px; padding: 10px 12px; }
+.cs27 .sec .tt { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.cs27 .sec .vals { font-size: 12px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+.cs27 .pencil { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+.cs27 .pencil:hover { background: color-mix(in srgb, var(--accent) 8%, #fff); }
+.cs27 .oldbtn { align-self: center; padding: 9px 16px; border-radius: 8px; background: #e2552c; color: #fff; font: inherit; font-size: 13px; font-weight: 700; border: 0; cursor: pointer; }
+.cs27 .drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; background: #fff; border-left: 1px solid var(--line); box-shadow: -14px 0 30px rgba(0,0,0,.08); padding: 16px; display: flex; flex-direction: column; gap: 10px; transform: translateX(105%); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.cs27 .drawer.open { transform: none; }
+.cs27 .drawer label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); }
+.cs27 .drawer input { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.cs27 .drawer .save { margin-top: auto; padding: 9px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; }
+.cs27 .toast { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 20px); opacity: 0; padding: 9px 14px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 12px; transition: opacity .3s ease, transform .4s cubic-bezier(.22,1,.36,1); pointer-events: none; white-space: nowrap; }
+.cs27 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.cs27 .editdemo .why { margin-top: 12px; font-family: var(--hand); font-size: 21px; color: var(--muted); min-height: 2.4em; line-height: 1.15; }
+.cs27 .twocol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 30px; }
+.cs27 .qq2 { font-family: var(--hand); font-size: 21px; color: var(--accent); line-height: 1.15; margin: 10px 0 0; }
+
+@media (max-width: 900px) {
+  .cs27 .mocks { grid-template-columns: minmax(0, 340px); gap: 14px; }
+  .cs27 .screen { height: 200px; }
+  .cs27 .twocol { grid-template-columns: 1fr; }
+  .cs27 .drawer { width: 78%; }
+}
+@media (max-width: 900px) { .cs27 .empty { top: 104px; font-size: 16px; } .cs27 .flag { top: 58px; font-size: 15px; } }
