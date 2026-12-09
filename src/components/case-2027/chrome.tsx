@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@/lib/analytics";
 import "./case-2027.css";
+import { CoffeeRing } from "@/components/coffee-ring";
 
 const CALENDLY = "https://calendly.com/tanuja375/30min";
 
@@ -52,19 +53,7 @@ export function CaseShell({ children }: { children: React.ReactNode }) {
           <li><a href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => track("book_call", { location: "case_footer" })}>Book a 30 minute call ↗</a></li>
           <li><a href="https://www.linkedin.com/in/tanujabodas23/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
         </ul>
-        <svg className="spill" viewBox="0 0 420 220" aria-hidden="true">
-          <defs>
-            <filter id="cs27-stain" x="-20%" y="-20%" width="140%" height="140%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves={3} seed="4" />
-              <feDisplacementMap in="SourceGraphic" scale="7" />
-            </filter>
-          </defs>
-          <g filter="url(#cs27-stain)">
-            <circle cx="290" cy="120" r="66" fill="#1d110a" fillOpacity=".04" />
-            <circle cx="290" cy="120" r="66" fill="none" stroke="#1d110a" strokeOpacity=".42" strokeWidth="4" />
-            <path d="M236 82 A66 66 0 0 1 340 76" fill="none" stroke="#1d110a" strokeOpacity=".35" strokeWidth="3" />
-          </g>
-        </svg>
+        <CoffeeRing id="cs27-cup" className="spill" />
       </footer>
     </div>
   );

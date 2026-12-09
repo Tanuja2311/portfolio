@@ -182,9 +182,8 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 .h27 .foot ul a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
 .h27 .foot ul a:hover { text-decoration-color: var(--accent); }
 .h27 .foot small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; position: relative; z-index: 1; }
-.h27 .spill { position: absolute; right: 6vw; bottom: -30px; width: min(420px,70vw); height: auto; pointer-events: none; }
-.h27 .spill .ring { opacity: 0; transition: opacity 1.2s ease .5s; }
-.h27 .foot.in .spill .ring { opacity: 1; }
+.h27 .spill { position: absolute; right: 5vw; bottom: -80px; width: min(320px, 58vw); height: auto; pointer-events: none; mix-blend-mode: multiply; opacity: 0; transition: opacity 1.2s ease .5s; }
+.h27 .foot.in .spill { opacity: 1; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
@@ -211,5 +210,5 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
   .h27 .moka { position: relative; top: 0; margin: 28px 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .h27 .rise, .h27 .qc, .h27 .spill .ring { transition: none; }
+  .h27 .rise, .h27 .qc, .h27 .spill { transition: none; }
 }
