@@ -451,3 +451,9 @@ body:has(.cs27) { padding-top: 0; background: #f2eee6; color: #151515; line-heig
 .cs27 .vsent { margin-top: 22px; padding: 18px; border-radius: 14px; background: #e9eefc; font-size: 15px; line-height: 1.5; }
 .cs27 .vsent .vswitch { display: block; margin-top: 12px; }
 .cs27 .vhp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cs27 .vfig { margin: 34px 0 0; }
+.cs27 .vfig .shot-cap b { color: var(--ink); font-weight: 700; }
+.cs27 .vfig.wide { margin-top: 40px; }
+.cs27 .vpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .cs27 .vpair { grid-template-columns: 1fr; gap: 0; } }
+.cs27 .nda a { color: var(--accent); }

@@ -31,7 +31,7 @@ export default function RewardsAndRecognition() {
         <div className="cover">
           <Image src="/images/rewards-recognition/hero.png" alt="The Rewards and Recognition employee dashboard on a laptop" fill sizes="(max-width: 1120px) 90vw, 1000px" priority />
         </div>
-        <p className="nda">Screens are blurred or recreated where they&apos;re under NDA.</p>
+        <p className="nda">Screens here are blurred or recreated. <a href="/work/rewards-and-recognition/full">See the real screens →</a> (your email gets you a personal link)</p>
       </header>
 
       {/* The problem */}

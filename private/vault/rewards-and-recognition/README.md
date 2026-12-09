@@ -1,2 +1,1 @@
-Real screens for the password-protected R&R case study go here.
-Never put them in /public.
+Real R&R screens for the password-protected full case study. Never put these in /public.
