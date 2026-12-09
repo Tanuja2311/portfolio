@@ -426,7 +426,6 @@ export function Home2027() {
             <ul>
               <li>Ferrari loyalist, <em>yes, still</em></li>
               <li>reads maps for fun, <em>unironically</em></li>
-              <li>traded Oregon trails <em>for Indian ones</em></li>
               <li>keeps kalanchoes alive <em>(mostly)</em></li>
             </ul>
             <div className="someday">

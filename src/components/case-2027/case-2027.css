@@ -184,3 +184,94 @@ body:has(.cs27) { padding-top: 0; background: #f2eee6; color: #151515; line-heig
   .cs27 .reveal, .cs27 .jury .dot, .cs27 .person, .cs27 .file .front, .cs27 .hook .cap p { transition: none; }
   .cs27 .note, .cs27 .cut { animation: none; }
 }
+
+/* ================= MyRCloud ================= */
+.cs27 .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.cs27 .btn-link { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; text-decoration: none; }
+.cs27 .btn-link.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+.cs27 .shot { position: relative; border-radius: 18px; overflow: hidden; background: #0b0b0b; aspect-ratio: 16/10; }
+.cs27 .shot img { object-fit: cover; }
+.cs27 .shot-cap { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* Journey: one requisition through six people */
+.cs27 .journey { height: 380vh; position: relative; }
+.cs27 .journey .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4vh; }
+.cs27 .journey .cap { text-align: center; min-height: 2.4em; position: relative; width: 100%; }
+.cs27 .journey .cap p { position: absolute; left: 0; right: 0; top: 0; margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 52px); letter-spacing: -.03em; line-height: 1.05; transition: opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+.cs27 .journey .cap p em { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--accent); }
+.cs27 .journey .cap p.off { opacity: 0; transform: translateY(14px); }
+.cs27 .jstage { position: relative; flex: none; }
+.cs27 .jnode { position: absolute; width: 112px; margin-left: -56px; text-align: center; transition: color .4s ease; color: var(--muted); }
+.cs27 .jnode .ring { width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; transition: background .4s ease, border-color .4s ease, color .4s ease; }
+.cs27 .jnode.on { color: var(--ink); }
+.cs27 .jnode.on .ring { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cs27 .jnode b { display: block; font-size: 13px; font-weight: 500; line-height: 1.2; }
+.cs27 .jnode small { display: block; font-size: 11px; line-height: 1.25; margin-top: 3px; }
+.cs27 .jline { position: absolute; background: var(--line); }
+.cs27 .jline i { position: absolute; inset: 0; background: var(--accent); transform-origin: left top; }
+.cs27 .cand { position: absolute; left: 0; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); will-change: transform, opacity; }
+.cs27 .cand.qc { background: #c98a1e; } .cs27 .cand.cl { background: var(--stamp); }
+.cs27 .funnel { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; width: min(760px, 92vw); }
+.cs27 .funnel div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.cs27 .funnel small { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cs27 .funnel b { font-family: var(--display); font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; }
+.cs27 .rej { font-size: 12px; color: var(--muted); display: flex; gap: 18px; }
+.cs27 .rej i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* Missing flows */
+.cs27 .mflows { margin-top: 30px; }
+.cs27 .mflows .q { font-family: var(--hand); font-size: clamp(26px, 3vw, 36px); color: var(--accent); }
+.cs27 .mflows .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 22px; }
+.cs27 .mflows .f { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; font-size: 14px; line-height: 1.45; opacity: 0; transform: translateY(-16px) scale(.96); transition: opacity .6s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+.cs27 .mflows .f b { display: block; font-weight: 500; margin-bottom: 6px; }
+.cs27 .mflows .f small { color: var(--muted); }
+.cs27 .mflows.in .f { opacity: 1; transform: none; }
+.cs27 .mflows.in .f:nth-child(2) { transition-delay: .15s; } .cs27 .mflows.in .f:nth-child(3) { transition-delay: .3s; } .cs27 .mflows.in .f:nth-child(4) { transition-delay: .45s; }
+.cs27 .tline { margin-top: 30px; display: flex; flex-direction: column; gap: 10px; }
+.cs27 .tline .row { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 14px; align-items: center; font-size: 13px; color: var(--muted); }
+.cs27 .tline .bar2 { height: 26px; border-radius: 8px; background: var(--soft); transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.22,1,.36,1) .7s; position: relative; }
+.cs27 .tline .bar2.real { background: var(--accent); transition-delay: 1.1s; }
+.cs27 .tline .bar2 span { position: absolute; left: 10px; top: 4px; color: #fff; font-size: 12px; white-space: nowrap; }
+.cs27 .tline .bar2:not(.real) span { color: var(--ink); }
+.cs27 .mflows.in .tline .bar2 { transform: scaleX(1); }
+
+/* Priority picker */
+.cs27 .prio { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.cs27 .prio .list { position: relative; margin-top: 4px; }
+.cs27 .prio .pos { position: absolute; left: 0; right: 0; height: 46px; display: grid; grid-template-columns: 26px minmax(0,1fr) auto auto; gap: 12px; align-items: center; padding: 0 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; transition: transform .7s cubic-bezier(.22,1,.36,1), background .4s ease, border-color .4s ease; }
+.cs27 .prio .pos .n { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.cs27 .prio .pos small { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.cs27 .prio .pos .hi { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--stamp); border-radius: 999px; padding: 3px 8px; opacity: 0; transition: opacity .4s ease; }
+.cs27 .prio .pos.top .hi { opacity: 1; }
+.cs27 .prio .pos.top { border-color: var(--stamp); }
+.cs27 .prio .verdict { margin-top: 12px; font-family: var(--hand); font-size: 22px; color: var(--accent); min-height: 1.3em; }
+
+/* Brand colours */
+.cs27 .brand { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.cs27 .mini-ui { margin-top: 6px; border-radius: 14px; border: 1px solid var(--line); background: #fff; overflow: hidden; font-size: 13px; }
+.cs27 .mini-ui .bar3 { height: 40px; display: flex; align-items: center; padding: 0 14px; color: #fff; font-weight: 700; transition: background .5s ease; }
+.cs27 .mini-ui .body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.cs27 .mini-ui .r { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; border: 1px solid #ece7dc; }
+.cs27 .mini-ui .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: #fff; transition: background .5s ease; }
+.cs27 .mini-ui .b { align-self: flex-start; padding: 9px 14px; border-radius: 10px; color: #fff; font-weight: 700; transition: background .5s ease; }
+.cs27 .brand .why { margin-top: 12px; font-family: var(--hand); font-size: 21px; color: var(--muted); min-height: 2.4em; line-height: 1.15; }
+
+/* Stats */
+.cs27 .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+.cs27 .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+.cs27 .stat b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(38px, 4.4vw, 64px); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.cs27 .stat span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .cs27 .mflows .grid, .cs27 .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cs27 .funnel { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .cs27 .prio .pos { grid-template-columns: 22px minmax(0,1fr) auto; }
+  .cs27 .prio .pos small.client { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs27 .mflows .f, .cs27 .tline .bar2, .cs27 .prio .pos { transition: none; }
+}
+.cs27 .jstage.v .jnode { width: 220px; margin-left: -20px; margin-top: -20px; display: flex; gap: 12px; align-items: center; text-align: left; }
+.cs27 .jstage.v .jnode .ring { margin: 0; flex: none; }
+.cs27 .jstage.v .jnode small { font-size: 10.5px; }
+@media (max-width: 760px) { .cs27 .journey .funnel { grid-template-columns: repeat(5, minmax(0,1fr)) !important; gap: 4px; } .cs27 .journey .funnel div { padding: 6px; } .cs27 .journey .funnel small { font-size: 7.5px; letter-spacing: .04em; } .cs27 .journey .funnel b { font-size: 18px; } .cs27 .journey .cap p { font-size: 24px; } }
