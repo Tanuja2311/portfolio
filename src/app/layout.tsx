@@ -1,11 +1,8 @@
 // WCAG 2.1 AA compliance applied 2026-05-25
 import type { Metadata } from "next";
-import { DM_Serif_Display, DM_Sans, Instrument_Serif } from "next/font/google";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
-import { PageTransition } from "@/components/page-transition";
-import { MotionProvider } from "@/components/motion-provider";
+import { DM_Serif_Display, DM_Sans, Instrument_Serif, Archivo, Caveat, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import "./globals.css";
 
 const dmSerif = DM_Serif_Display({
@@ -16,7 +13,7 @@ const dmSerif = DM_Serif_Display({
 });
 
 const dmSans = DM_Sans({
-  weight:   ["400", "500"],
+  weight:   ["400", "500", "700"],
   subsets:  ["latin"],
   variable: "--font-sans",
   display:  "swap",
@@ -26,6 +23,28 @@ const instrumentSerif = Instrument_Serif({
   weight:   "400",
   subsets:  ["latin"],
   variable: "--font-instrument",
+  display:  "swap",
+});
+
+// 2027 design fonts
+const archivo = Archivo({
+  weight:   ["500", "800"],
+  subsets:  ["latin"],
+  variable: "--font-archivo",
+  display:  "swap",
+});
+
+const caveat = Caveat({
+  weight:   ["500", "700"],
+  subsets:  ["latin"],
+  variable: "--font-hand",
+  display:  "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  weight:   ["500", "700"],
+  subsets:  ["latin"],
+  variable: "--font-mono",
   display:  "swap",
 });
 
@@ -77,21 +96,14 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      className={`${dmSerif.variable} ${dmSans.variable} ${instrumentSerif.variable}`}
+      className={`${dmSerif.variable} ${dmSans.variable} ${instrumentSerif.variable} ${archivo.variable} ${caveat.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
       <body style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }} suppressHydrationWarning={true}>
         <a href="#main-content" className="skip-link">Skip to main content</a>
-        <MotionProvider>
-          <Nav />
-          <div id="main-content" tabIndex={-1} style={{ outline: "none" }}>
-            <PageTransition>
-              {children}
-            </PageTransition>
-          </div>
-          <Footer />
-        </MotionProvider>
+        {children}
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

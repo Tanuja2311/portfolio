@@ -1,0 +1,22 @@
+// Custom Google Analytics events. Safe to call anywhere: does nothing if GA isn't loaded.
+//
+// Events sent by the site:
+//   skip_to_work        "Skip to work" link on the homepage
+//   case_study_open     a work card is clicked            { project }
+//   side_quest_open     a side quest card is clicked      { series }
+//   do_not_open         the "Do not open" case file is opened { project }
+//   book_call           "Book a call" / "say hey" clicked  { location }
+//   resume_download     resume link clicked               { location }
+
+type Params = Record<string, string | number | boolean>;
+
+declare global {
+  interface Window {
+    gtag?: (command: "event", name: string, params?: Params) => void;
+  }
+}
+
+export function track(name: string, params?: Params) {
+  if (typeof window === "undefined") return;
+  window.gtag?.("event", name, params);
+}
