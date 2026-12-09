@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
+import { CaseCover } from "@/components/case-2027/covers";
 import { CaseShell, DoNotOpen, NextProject } from "@/components/case-2027/chrome";
 import { ConfigScene, EditDemo } from "@/components/case-2027/ed-interactive";
 
@@ -34,9 +35,7 @@ export default function EmployeeDossier() {
           <div><dt>Year</dt><dd>2023</dd></div>
           <div><dt>Company</dt><dd>ZingHR · HRTech</dd></div>
         </dl>
-        <div className="cover">
-          <Image src={IMG("hero.png")} alt="The redesigned Employee Dossier on a laptop" fill sizes="(max-width: 1120px) 90vw, 1000px" priority />
-        </div>
+        <CaseCover kind="dossier" />
         <p className="nda">Personal data in screens is blurred.</p>
       </header>
 

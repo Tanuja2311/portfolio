@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CaseCover } from "@/components/case-2027/covers";
 import { CaseShell, DoNotOpen, NextProject } from "@/components/case-2027/chrome";
 import { Journey, MissingFlows, Priority, BrandColours, Stats } from "@/components/case-2027/myr-interactive";
 
@@ -35,9 +36,7 @@ export default function MyRCloud() {
           <a className="btn-link" href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer">View the prototype ↗</a>
           <a className="btn-link ghost" href="https://myrcloud.com" target="_blank" rel="noopener noreferrer">myrcloud.com ↗</a>
         </div>
-        <div className="cover">
-          <Image src="/images/myrcloud/before-after.png" alt="Before: the Google Sheets operation. After: the MyRCloud dashboard." fill sizes="(max-width: 1120px) 90vw, 1000px" priority />
-        </div>
+        <CaseCover kind="myrcloud" />
         <p className="nda">Before and after. Select screens use demo data.</p>
       </header>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CaseCover } from "@/components/case-2027/covers";
 import { CaseShell, DoNotOpen, NextProject } from "@/components/case-2027/chrome";
 import { SystemStack, TrustBadge, Overstay } from "@/components/case-2027/up-interactive";
 
@@ -40,9 +41,7 @@ export default function UrbanPark() {
           <a className="btn-link" href="#prototype">Try the prototype ↓</a>
           <a className="btn-link ghost" href={DESIGN_SYSTEM_URL} target="_blank" rel="noopener noreferrer">Design system in Figma ↗</a>
         </div>
-        <div className="cover">
-          <Image src={IMG("hero.jpg")} alt="UrbanPark screens: the homeowner dashboard, an arrival notification and the bookings list" fill sizes="(max-width: 1120px) 90vw, 1000px" priority />
-        </div>
+        <CaseCover kind="urbanpark" />
       </header>
 
       {/* Research */}

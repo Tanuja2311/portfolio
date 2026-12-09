@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { CaseCover } from "@/components/case-2027/covers";
 import { CaseShell, DoNotOpen, NextProject } from "@/components/case-2027/chrome";
 import { DiaryHook, JuryModel, Groups } from "@/components/case-2027/rr-interactive";
 
@@ -28,9 +28,7 @@ export default function RewardsAndRecognition() {
           <div><dt>Platform</dt><dd>B2B SaaS, desktop web</dd></div>
           <div><dt>Company</dt><dd>ZingHR, Mumbai · HRTech</dd></div>
         </dl>
-        <div className="cover">
-          <Image src="/images/rewards-recognition/hero.png" alt="The Rewards and Recognition employee dashboard on a laptop" fill sizes="(max-width: 1120px) 90vw, 1000px" priority />
-        </div>
+        <CaseCover kind="rewards" />
         <p className="nda">Screens here are blurred or recreated. <a href="/work/rewards-and-recognition/full">See the real screens →</a> (your email gets you a personal link)</p>
       </header>
 
