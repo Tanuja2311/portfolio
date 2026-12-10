@@ -236,10 +236,16 @@ export function Priority() {
 /* ---------------- 4. Brand colours ---------------- */
 
 const LOOKS = {
-  brief: { label: "The brief", head: "#d62828", btn: "#f2b705", open: "#2e9e4f", hold: "#d62828", closed: "#f2b705", why: "Red header, yellow buttons. Every screen looked like an error." },
-  shipped: { label: "What shipped", head: "#2e9e4f", btn: "#2e9e4f", open: "#2e9e4f", hold: "#d99a06", closed: "#8a857c", why: "Green leads. Red and yellow keep their meaning: problems and warnings." },
+  brief: { label: "The brief", head: "#d62828", btn: "#f2b705", open: "#24803f", hold: "#d62828", closed: "#f2b705", why: "Red header, yellow buttons. Every screen looked like an error." },
+  shipped: { label: "What shipped", head: "#24803f", btn: "#24803f", open: "#24803f", hold: "#d99a06", closed: "#6b665e", why: "Green leads. Red and yellow keep their meaning: problems and warnings." },
 } as const;
 type Look = keyof typeof LOOKS;
+
+// Dark text on light fills (the yellows), white on dark ones, so every label stays readable.
+const ink = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#2b2100" : "#fff";
+};
 
 export function BrandColours() {
   const [look, setLook] = useState<Look>("brief");
@@ -252,12 +258,12 @@ export function BrandColours() {
         ))}
       </div>
       <div className="mini-ui" aria-live="polite">
-        <div className="bar3" style={{ background: L.head }}>Requisitions</div>
+        <div className="bar3" style={{ background: L.head, color: ink(L.head) }}>Requisitions</div>
         <div className="body">
-          <div className="r"><span>Store manager · Client B</span><span className="badge" style={{ background: L.open }}>Open</span></div>
-          <div className="r"><span>Data analyst · Client C</span><span className="badge" style={{ background: L.hold }}>On hold</span></div>
-          <div className="r"><span>Warehouse lead · Client E</span><span className="badge" style={{ background: L.closed }}>Closed</span></div>
-          <span className="b" style={{ background: L.btn }}>Create requisition</span>
+          <div className="r"><span>Store manager · Client B</span><span className="badge" style={{ background: L.open, color: ink(L.open) }}>Open</span></div>
+          <div className="r"><span>Data analyst · Client C</span><span className="badge" style={{ background: L.hold, color: ink(L.hold) }}>On hold</span></div>
+          <div className="r"><span>Warehouse lead · Client E</span><span className="badge" style={{ background: L.closed, color: ink(L.closed) }}>Closed</span></div>
+          <span className="b" style={{ background: L.btn, color: ink(L.btn) }}>Create requisition</span>
         </div>
       </div>
       <p className="why">{L.why}</p>

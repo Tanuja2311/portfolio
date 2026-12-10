@@ -125,7 +125,7 @@ function SeriesView({ series }: { series: Series }) {
       </header>
 
       <section className="sq-section" aria-labelledby="sq-series-episodes">
-        <p className="section-label" id="sq-series-episodes">Episodes</p>
+        <h2 className="section-label" id="sq-series-episodes">Episodes</h2>
         {episodes.length === 0 ? (
           <p className="sq-empty">The first episode drops soon. Snacks recommended.</p>
         ) : (

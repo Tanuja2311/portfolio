@@ -123,7 +123,7 @@ export function SystemStack() {
             <div className="lay l-screen">
               <div className="ph2" />
               <div className="bd">
-                <h5>Driveway on Pine St</h5>
+                <div className="h5">Driveway on Pine St</div>
                 <div className="meta2">Weekdays 8am to 6pm · covered</div>
                 <div className="ubadges"><span className="ubadge">3-layer verified</span></div>
                 <div className="row2"><span>Suggested range</span><b>from nearby listings</b></div>

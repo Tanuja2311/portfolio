@@ -43,3 +43,7 @@ body:has(.qs27) { background: #0b0b0c; }
 .qs27 .sq-next--box { border-color: color-mix(in srgb, var(--qred) 35%, transparent); }
 .qs27 .sq-standing:focus-visible { border-color: color-mix(in srgb, var(--qred) 50%, #26272a); }
 .qs27 .sq-link { text-decoration-color: color-mix(in srgb, var(--qred) 55%, transparent); }
+/* Ferrari red is a touch too dark for small text on near-black; text gets a lighter red, lines keep the real one. */
+.qs27 { --qred-text: #ff5a5f; }
+.qs27 .sq-kicker, .qs27 .sq-next-label, .qs27 .sq-question-num, .qs27 .sq-chip { color: var(--qred-text); }
+.qs27 h2.section-label { margin: 0; }

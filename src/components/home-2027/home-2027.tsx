@@ -128,14 +128,26 @@ export function Home2027() {
     // Progress from the moment a section enters at the bottom of the screen to the end of its pin.
     const progIn = (s: HTMLElement) => clamp((innerHeight - s.getBoundingClientRect().top) / s.offsetHeight);
     const sm = { w: 0, h: 0, k: 0 };
+    let lastSeed = -1, lastKey = NaN, still = 0;
+    const visible = (r: DOMRect, m = 0) => r.bottom > -m && r.top < innerHeight + m;
 
     const frame = (now: number) => {
       if (!alive) return;
-      turb?.setAttribute("seed", String(1 + (Math.floor(now / 120) % 5)));
+      // The hand-drawn "boil": only touch the filter when its seed actually changes (every 120ms),
+      // and only while the sketchy lines are on screen. Writing it every frame redrew every rough line.
+      const seed = 1 + (Math.floor(now / 120) % 5);
+      if (seed !== lastSeed && scrollY < work.offsetTop) { turb?.setAttribute("seed", String(seed)); lastSeed = seed; }
       const k = reduce ? 1 : 0.1;
-      sm.w += (progIn(welcome) - sm.w) * k;
-      sm.h += (prog(hook) - sm.h) * k;
-      sm.k += (prog(workTrack) - sm.k) * k;
+      const tw = progIn(welcome), th = prog(hook), tk = prog(workTrack);
+      // Nothing scrolled and the easing has settled: skip the rest of the frame.
+      const key = scrollY * 31 + innerWidth * 7 + innerHeight;
+      const settled = Math.abs(tw - sm.w) < 1e-4 && Math.abs(th - sm.h) < 1e-4 && Math.abs(tk - sm.k) < 1e-4;
+      still = key === lastKey && settled ? still + 1 : 0;
+      lastKey = key;
+      if (!reduce && still > 2) { raf = requestAnimationFrame(frame); return; }
+      sm.w += (tw - sm.w) * k;
+      sm.h += (th - sm.h) * k;
+      sm.k += (tk - sm.k) * k;
 
       // "you came for the work." rises word by word while the section slides into view
       // (it pins at about 0.59), so the screen is never empty; "fair." lands once it's pinned.
@@ -184,15 +196,17 @@ export function Home2027() {
       const inHook = hr.top <= 0 && hr.bottom > 0; // keep the dark cover on until the zoom has fully left the screen
       dim.style.visibility = inHook ? "visible" : "hidden";
 
-      // Work: horizontal track, cards curve away from the centre
-      const maxX = strip.scrollWidth - innerWidth;
-      strip.style.transform = `translateX(${-maxX * eio(sm.k)}px)`;
-      const cx = innerWidth / 2;
-      cards.forEach((c) => {
-        const r = c.getBoundingClientRect();
-        const d = (r.left + r.width / 2 - cx) / innerWidth;
-        c.style.transform = reduce ? "none" : `rotateY(${clamp(d, -1, 1) * -22}deg) scale(${1 - Math.min(0.08, Math.abs(d) * 0.08)})`;
-      });
+      // Work: horizontal track, cards curve away from the centre (only while it's on screen)
+      if (visible(work.getBoundingClientRect(), 200)) {
+        const maxX = strip.scrollWidth - innerWidth;
+        strip.style.transform = `translateX(${-maxX * eio(sm.k)}px)`;
+        const cx = innerWidth / 2;
+        cards.forEach((c) => {
+          const r = c.getBoundingClientRect();
+          const d = (r.left + r.width / 2 - cx) / innerWidth;
+          c.style.transform = reduce ? "none" : `rotateY(${clamp(d, -1, 1) * -22}deg) scale(${1 - Math.min(0.08, Math.abs(d) * 0.08)})`;
+        });
+      }
 
       // Chrome
       const wr = work.getBoundingClientRect();
@@ -283,7 +297,7 @@ export function Home2027() {
         <a className="r" href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => track("book_call", { location: "nav" })}>say hey ↗</a>
       </nav>
       <div className="prog" aria-hidden="true"><i><b /></i><span>0%</span></div>
-      <a className="skip" href="#work" onClick={() => track("skip_to_work")}>Skip to work →</a>
+      <nav aria-label="Skip"><a className="skip" href="#work" onClick={() => track("skip_to_work")}>Skip to work →</a></nav>
 
       <main id="main-content" tabIndex={-1} style={{ outline: "none" }}>
         {/* Hero */}

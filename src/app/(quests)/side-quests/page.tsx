@@ -37,7 +37,7 @@ export default function SideQuestsPage() {
       </header>
 
       <section aria-labelledby="sq-series-label">
-        <p className="section-label" id="sq-series-label">Series</p>
+        <h2 className="section-label" id="sq-series-label">Series</h2>
 
         {series.length === 0 ? (
           <p className="sq-empty">The first episode drops soon. Snacks recommended.</p>
@@ -54,7 +54,7 @@ export default function SideQuestsPage() {
 
       {drops.length > 0 && (
         <section className="sq-section" aria-labelledby="sq-drops-label">
-          <p className="section-label" id="sq-drops-label">One-off drops</p>
+          <h2 className="section-label" id="sq-drops-label">One-off drops</h2>
           <div className="sq-list">
             {drops.map((ep, i) => (
               <Reveal key={ep.slug} delay={i * 60}>
@@ -66,7 +66,7 @@ export default function SideQuestsPage() {
       )}
 
       <section className="sq-section" aria-labelledby="sq-standing-label">
-        <p className="section-label" id="sq-standing-label">Always open</p>
+        <h2 className="section-label" id="sq-standing-label">Always open</h2>
         <Link href="/side-quests/keeps-me-up-at-night" className="sq-standing">
           <span>
             <span className="sq-standing-title">What keeps me up at night</span>
