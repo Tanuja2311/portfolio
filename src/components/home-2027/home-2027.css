@@ -107,7 +107,7 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 .h27 .dim { position: fixed; inset: 0; background: var(--night); opacity: 0; pointer-events: none; z-index: 5; visibility: hidden; }
 
 /* ---------- Work ---------- */
-.h27 .work { background: var(--night); color: var(--nink); position: relative; z-index: 6; }
+.h27 .work { background: var(--night); color: var(--nink); position: relative; z-index: 6; margin-top: -45vh; } /* rises into the dark as the zoom finishes, instead of after it */
 .h27 .work .track { height: 360vh; position: relative; }
 .h27 .work .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; perspective: 1400px; }
 .h27 .work .label { position: absolute; top: 84px; left: 8vw; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--nmuted); }

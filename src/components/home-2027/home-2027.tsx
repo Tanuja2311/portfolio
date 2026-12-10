@@ -125,32 +125,37 @@ export function Home2027() {
     const quests = q(".quests"), series = q(".series"), lights = qa(".light"), foot = q(".foot");
 
     const prog = (s: HTMLElement) => { const r = s.getBoundingClientRect(); return clamp(-r.top / (s.offsetHeight - innerHeight)); };
+    // Progress from the moment a section enters at the bottom of the screen to the end of its pin.
+    const progIn = (s: HTMLElement) => clamp((innerHeight - s.getBoundingClientRect().top) / s.offsetHeight);
     const sm = { w: 0, h: 0, k: 0 };
 
     const frame = (now: number) => {
       if (!alive) return;
       turb?.setAttribute("seed", String(1 + (Math.floor(now / 120) % 5)));
       const k = reduce ? 1 : 0.1;
-      sm.w += (prog(welcome) - sm.w) * k;
+      sm.w += (progIn(welcome) - sm.w) * k;
       sm.h += (prog(hook) - sm.h) * k;
       sm.k += (prog(workTrack) - sm.k) * k;
 
-      // "you came for the work." rises word by word; "fair." lands after a beat
+      // "you came for the work." rises word by word while the section slides into view
+      // (it pins at about 0.59), so the screen is never empty; "fair." lands once it's pinned.
       words.forEach((w, i) => {
         const last = i === words.length - 1;
-        const a = last ? 0.62 : 0.04 + i * 0.07;
+        const a = last ? 0.68 : 0.2 + i * 0.06;
         const len = last ? 0.12 : 0.16;
         const raw = reduce ? 1 : seg(sm.w, a, a + len);
         const f = last ? back(raw) : eo(raw);
         w.style.opacity = String(Math.min(1, raw * 1.6));
         w.style.transform = last ? `scale(${0.7 + 0.3 * f}) rotate(${(1 - raw) * -4}deg)` : `translateY(${(1 - f) * 40}px)`;
       });
-      wLine.style.strokeDashoffset = String(1 - eo(reduce ? 1 : seg(sm.w, 0.76, 0.9)));
+      wLine.style.strokeDashoffset = String(1 - eo(reduce ? 1 : seg(sm.w, 0.8, 0.92)));
 
       // Hook: sketch -> built -> working -> zoom inside
       const p = sm.h;
-      say.style.opacity = String(eo(seg(p, 0, 0.06)) * (1 - seg(p, 0.66, 0.74)));
-      say.style.transform = `translateY(${(1 - eo(seg(p, 0, 0.06))) * 20}px)`;
+      // The heading arrives while the section slides into view, not after it pins.
+      const enter = reduce ? 1 : Math.max(seg(clamp((innerHeight - hook.getBoundingClientRect().top) / innerHeight), 0.35, 0.9), seg(p, 0, 0.06));
+      say.style.opacity = String(eo(enter) * (1 - seg(p, 0.66, 0.74)));
+      say.style.transform = `translateY(${(1 - eo(enter)) * 20}px)`;
       hStrokes.forEach((s, i) => {
         const a = 0.06 + (i / hStrokes.length) * 0.26;
         s.style.strokeDashoffset = String(+(s.dataset.len || 0) * (1 - eo(seg(p, a, a + 0.08))));
@@ -176,7 +181,7 @@ export function Home2027() {
       fwrap.style.transform = `scale(${fit * (1 + z * 7)})`;
       dim.style.opacity = String(reduce ? 0 : eio(seg(p, 0.84, 0.98)));
       const hr = hook.getBoundingClientRect();
-      const inHook = hr.top <= 0 && hr.bottom > innerHeight * 0.5;
+      const inHook = hr.top <= 0 && hr.bottom > 0; // keep the dark cover on until the zoom has fully left the screen
       dim.style.visibility = inHook ? "visible" : "hidden";
 
       // Work: horizontal track, cards curve away from the centre
