@@ -146,9 +146,9 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 .h27 .series .qa { font-size: 15px; line-height: 1.5; }
 .h27 .series .qa b { font-weight: 500; color: #fff; }
 .h27 .series .qa span { color: #ED1C24; }
-.h27 .lights { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px; max-width: 340px; }
+.h27 .lights { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; max-width: 220px; }
 .h27 .light { aspect-ratio: 1; border-radius: 50%; background: #26272a; box-shadow: inset 0 0 0 1px #34363a; transition: background .18s ease, box-shadow .18s ease; }
-.h27 .light.on { background: #ED1C24; box-shadow: 0 0 18px rgba(237,28,36,.55); }
+.h27 .light.on { background: #ED1C24; box-shadow: 0 0 12px rgba(237,28,36,.5); }
 .h27 .ep-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #9a9a9a; }
 .h27 .ep-row .go { color: #fff; opacity: 0; transform: translateX(-8px); transition: opacity .4s ease, transform .4s ease; }
 .h27 .series.out .ep-row .go { opacity: 1; transform: none; }
