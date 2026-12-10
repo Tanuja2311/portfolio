@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./covers.css";
 
-export type Kind = "rewards" | "myrcloud" | "dossier" | "urbanpark";
+export type Kind = "rewards" | "myrcloud" | "dossier" | "urbanpark" | "wren";
 
 // Delays scale with --k, so the homepage strip can replay the same story faster.
 const d = (s: number) => ({ transitionDelay: `calc(${s}s * var(--k, 1))` }) as CSSProperties;
@@ -18,6 +18,7 @@ const CARD_VIEW: Record<Kind, string> = {
   myrcloud: "845 50 670 760",
   dossier: "845 50 670 760",
   urbanpark: "215 40 1170 840",
+  wren: "790 110 760 760",
 };
 
 function Stage({ label, kind, card, children }: { label: string; kind: Kind; card?: boolean; children: ReactNode }) {
@@ -285,11 +286,109 @@ function UrbanPark() {
   );
 }
 
+/* ---------- The Wren Gala: four pages, each with one job, ending in a ticket ---------- */
+const BURG = "#75162D", MAROON = "#560B18", BEIGE = "#F2E5C5";
+const PAGES = [
+  { name: "Homepage", job: "Anticipation" },
+  { name: "Changemakers", job: "Investment" },
+  { name: "Story of St James", job: "History" },
+  { name: "Tickets", job: "Purchase" },
+];
+
+function WrenPage({ i, x, y, w, h }: { i: number; x: number; y: number; w: number; h: number }) {
+  const cx = x + w / 2;
+  if (i === 0) return (
+    <>
+      <rect x={x} y={y} width={w} height={h} rx={14} fill={BURG} />
+      <rect x={x + 20} y={y + 22} width={w - 40} height={8} rx={4} fill={BEIGE} opacity={0.25} />
+      <text x={cx} y={y + 170} textAnchor="middle" className="cv-serif" fontSize={40} fontStyle="italic" fill={BEIGE}>The Wren Gala</text>
+      <text x={cx} y={y + 212} textAnchor="middle" className="cv-serif" fontSize={24} fontStyle="italic" fill={BEIGE} opacity={0.8}>New York 2026</text>
+      <rect x={cx - 70} y={y + 262} width={140} height={40} rx={4} fill={MAROON} stroke={BEIGE} strokeOpacity={0.6} />
+      <text x={cx} y={y + 288} textAnchor="middle" className="cv-sans" fontSize={14} letterSpacing={2} fill={BEIGE}>GET TICKETS</text>
+    </>
+  );
+  if (i === 1) return (
+    <>
+      <rect x={x} y={y} width={w} height={h} rx={14} fill={BEIGE} />
+      <text x={cx} y={y + 60} textAnchor="middle" className="cv-serif" fontSize={26} fontStyle="italic" fill={BURG}>The Changemakers</text>
+      {Array.from({ length: 6 }, (_, k) => {
+        const c = k % 3, r = Math.floor(k / 3), px = x + 52 + c * 98, py = y + 120 + r * 140;
+        return (
+          <g key={k}>
+            <circle cx={px} cy={py} r={30} fill={BURG} opacity={0.75} />
+            <rect x={px - 34} y={py + 44} width={68} height={8} rx={4} fill={BURG} opacity={0.5} />
+            <rect x={px - 24} y={py + 60} width={48} height={6} rx={3} fill={BURG} opacity={0.3} />
+          </g>
+        );
+      })}
+    </>
+  );
+  if (i === 2) return (
+    <>
+      <rect x={x} y={y} width={w} height={h} rx={14} fill={BEIGE} />
+      <text x={cx} y={y + 60} textAnchor="middle" className="cv-serif" fontSize={26} fontStyle="italic" fill={BURG}>Our story</text>
+      <line x1={x + 60} y1={y + 100} x2={x + 60} y2={y + h - 40} stroke={BURG} strokeWidth={2} opacity={0.5} />
+      {["founding", "restoration", "community", "today"].map((t, k) => (
+        <g key={t}>
+          <circle cx={x + 60} cy={y + 120 + k * 78} r={9} fill={BURG} />
+          <text x={x + 84} y={y + 126 + k * 78} className="cv-serif" fontSize={22} fill={BURG}>{t}</text>
+          <rect x={x + 84} y={y + 140 + k * 78} width={w - 120} height={7} rx={3.5} fill={BURG} opacity={0.25} />
+        </g>
+      ))}
+    </>
+  );
+  return (
+    <>
+      <rect x={x} y={y} width={w} height={h} rx={14} fill={MAROON} />
+      <text x={cx} y={y + 60} textAnchor="middle" className="cv-serif" fontSize={26} fontStyle="italic" fill={BEIGE}>{"{ The Tickets }"}</text>
+      {["$5,000", "$2,500", "$1,500", "$900"].map((t, k) => {
+        const c = k % 2, r = Math.floor(k / 2), bx = x + 22 + c * ((w - 56) / 2 + 12), by = y + 96 + r * 150, bw = (w - 56) / 2;
+        return (
+          <g key={t}>
+            <rect x={bx} y={by} width={bw} height={128} rx={6} fill={BURG} />
+            <text x={bx + 14} y={by + 40} className="cv-serif" fontSize={24} fill={BEIGE}>{t}</text>
+            <rect x={bx + 14} y={by + 56} width={bw - 50} height={6} rx={3} fill={BEIGE} opacity={0.3} />
+            <rect x={bx + 14} y={by + 92} width={bw - 28} height={22} rx={3} fill={MAROON} stroke={BEIGE} strokeOpacity={0.4} />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+function Wren() {
+  const W = 320, H = 420, Y = 200, X0 = 100, GAP = 40;
+  return (
+    <>
+      <Tag x={X0} y={70}>EVERY SCROLL MOVES TOWARD A TICKET</Tag>
+      {PAGES.map((p, i) => {
+        const x = X0 + i * (W + GAP);
+        return (
+          <g key={p.name}>
+            {i > 0 && <path className="strike" pathLength={1} d={`M${x - GAP + 6} ${Y + H / 2} h ${GAP - 12}`} stroke="#151515" strokeWidth={3} fill="none" style={d(0.55 + i * 0.35)} />}
+            <g className="pop" style={d(0.3 + i * 0.35)}>
+              <WrenPage i={i} x={x} y={Y} w={W} h={H} />
+              <text x={x} y={Y + H + 44} className="cv-mono" fill="#8a857c">0{i + 1}</text>
+              <text x={x + 40} y={Y + H + 44} className="cv-sans" fontSize={22} fontWeight={700} fill="#151515">{p.name}</text>
+              <text x={x} y={Y + H + 78} className="cv-sans" fontSize={19} fill="#5c574f">Job: {p.job.toLowerCase()}</text>
+            </g>
+          </g>
+        );
+      })}
+      <g className="pop" style={d(2.0)}>
+        <rect x={X0 + 3 * (W + GAP) + 30} y={Y - 74} width={260} height={56} rx={28} fill="#151515" />
+        <text x={X0 + 3 * (W + GAP) + 160} y={Y - 38} textAnchor="middle" className="cv-sans" fontSize={22} fontWeight={700} fill="#fff">300 tickets sold</text>
+      </g>
+    </>
+  );
+}
+
 const LABELS: Record<Kind, string> = {
   rewards: "A handwritten diary of award reminders, crossed out line by line as each one becomes an event on a shared award calendar.",
   myrcloud: "Rows from a crowded Google Sheet move into a four-stage candidate pipeline: sourced, screened, client review, offer.",
   dossier: "Twenty tabs overflow a tab bar while the same twenty sections fit on one scrolling page with section chips.",
   urbanpark: "A driveway listing on a phone receives three verification layers, identity, vehicle and property, and becomes 3-layer verified.",
+  wren: "The four pages of the Wren Gala site in burgundy and champagne, homepage, changemakers, story and tickets, each with one job, ending in 300 tickets sold.",
 };
 
 export function CaseCover({ kind, card }: { kind: Kind; card?: boolean }) {
@@ -299,6 +398,7 @@ export function CaseCover({ kind, card }: { kind: Kind; card?: boolean }) {
       {kind === "myrcloud" && <MyRCloud />}
       {kind === "dossier" && <Dossier />}
       {kind === "urbanpark" && <UrbanPark />}
+      {kind === "wren" && <Wren />}
     </Stage>
   );
 }

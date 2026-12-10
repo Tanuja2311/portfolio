@@ -21,7 +21,7 @@ const WORK: { title: string; tag: string; headline: string; href: string; img: s
   { title: "MyRCloud", tag: "Recruitment marketplace", headline: "Recruitment marketplace replacing Google Sheets for 600+ partners.", href: "/work/myrcloud", img: "/images/myrcloud/hero.png", slug: "myrcloud", cover: "myrcloud" },
   { title: "Employee Dossier", tag: "Enterprise HR · Redesign", headline: "Redesigned ZingHR's employee record into a single, scannable page.", href: "/work/employee-dossier", img: "/images/employee-dossier/hero.png", slug: "employee-dossier", cover: "dossier" },
   { title: "UrbanPark", tag: "Marketplace · MS thesis", headline: "A driveway rental platform designed around what homeowners actually fear.", href: "/work/urbanpark", img: "/images/urbanpark/hero.jpg", slug: "urbanpark", cover: "urbanpark" },
-  { title: "The Wren Gala", tag: "Designed and built · Client", headline: "A charity gala website, designed and shipped in under two weeks.", href: "/built-with-ai/wren-gala", img: "/images/wren-gala/hero.png", slug: "wren-gala" },
+  { title: "The Wren Gala", tag: "Designed and built · Client", headline: "A charity gala website, designed and shipped in under two weeks.", href: "/built-with-ai/wren-gala", img: "/images/wren-gala/hero.png", slug: "wren-gala", cover: "wren" },
 ];
 
 // Hook sketch: simple shapes, roughened by the shared SVG filter

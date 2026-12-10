@@ -19,3 +19,4 @@
   .cv .pop, .cv .drop, .cv .fly, .cv .glow, .cv .strike { transition: none !important; }
 }
 .cv.quick { --k: .5; }
+.cv .cv-serif { font-family: var(--serif); }
