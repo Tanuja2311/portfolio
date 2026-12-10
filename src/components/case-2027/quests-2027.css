@@ -22,3 +22,24 @@ body:has(.qs27) { background: #0b0b0c; }
   .qs27 > .qnav .links a:not(.cta) { display: none; }
   .qs27 > .qfoot { grid-template-columns: 1fr; }
 }
+
+/* Side Quests content: swap the old purple for Ferrari red and use the 2027 type.
+   Scoped to .qs27 so the old pages elsewhere keep their styles. */
+.qs27 { --mono: var(--font-mono), monospace; --hand: var(--font-hand), cursive; }
+.qs27 .sq-title { font-family: var(--display); font-weight: 800; letter-spacing: -.04em; line-height: .92; }
+.qs27 .sq-series-title, .qs27 .sq-ep-title, .qs27 .sq-row-title, .qs27 .sq-standing-title { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.qs27 .sq-kicker, .qs27 .section-label, .qs27 .sq-next-label { font-family: var(--mono); letter-spacing: .18em; }
+.qs27 .sq-kicker, .qs27 .sq-next-label, .qs27 .sq-question-num { color: var(--qred); }
+.qs27 .sq-chip { color: var(--qred); border-color: color-mix(in srgb, var(--qred) 45%, transparent); background: color-mix(in srgb, var(--qred) 10%, transparent); }
+.qs27 .sq-quote { border-left-color: var(--qred); }
+.qs27 .sq-row:hover .sq-row-title, .qs27 .sq-row:focus-visible .sq-row-title,
+.qs27 .sq-row:hover .sq-row-arrow, .qs27 .sq-standing:hover .sq-row-arrow,
+.qs27 .sq-home-more:hover, .qs27 .sq-back:hover, .qs27 .sq-link:hover, .qs27 .sq-ep-nav-link:hover,
+.qs27 .sq-series-card:hover .sq-row-arrow, .qs27 .sq-series-card:focus-visible .sq-row-arrow,
+.qs27 .sq-series-card:hover .sq-series-title, .qs27 .sq-series-card:focus-visible .sq-series-title { color: var(--qred); }
+.qs27 .sq-series-card:hover, .qs27 .sq-standing:hover { border-color: color-mix(in srgb, var(--qred) 50%, #26272a); }
+.qs27 .sq-aside { display: block; margin-top: 14px; font-family: var(--hand); font-size: 24px; color: var(--qmuted); }
+.qs27 .sq-next-label { background: color-mix(in srgb, var(--qred) 12%, transparent); border-color: color-mix(in srgb, var(--qred) 30%, transparent); }
+.qs27 .sq-next--box { border-color: color-mix(in srgb, var(--qred) 35%, transparent); }
+.qs27 .sq-standing:focus-visible { border-color: color-mix(in srgb, var(--qred) 50%, #26272a); }
+.qs27 .sq-link { text-decoration-color: color-mix(in srgb, var(--qred) 55%, transparent); }

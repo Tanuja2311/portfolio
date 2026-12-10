@@ -32,6 +32,7 @@ export default function SideQuestsPage() {
             description asked. New episodes drop on F1 race weekends. Some of it is
             unfinished, and every episode says what&apos;s next.
           </p>
+          <span className="sq-aside">a.k.a. my unhinged mental commentary ↓</span>
         </Reveal>
       </header>
 
