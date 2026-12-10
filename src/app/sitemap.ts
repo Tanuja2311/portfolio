@@ -32,6 +32,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority:        1.0,
     },
     {
+      url:             `${SITE}/work`,
+      lastModified:    new Date(),
+      changeFrequency: "monthly",
+      priority:        0.9,
+    },
+    {
       url:             `${SITE}/work/myrcloud`,
       lastModified:    new Date(),
       changeFrequency: "monthly",
@@ -67,6 +73,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority:        0.6,
     },
+    {
+      url:             `${SITE}/resume`,
+      lastModified:    new Date(),
+      changeFrequency: "monthly",
+      priority:        0.5,
+    },
+    // The full, password-protected case studies (/work/<slug>/full) stay out on purpose.
     ...sideQuestEntries(),
   ];
 }
