@@ -498,3 +498,36 @@ body:has(.cs27) { padding-top: 0; background: #f2eee6; color: #151515; line-heig
 .cs27 .quote figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .cs27 .quote figcaption a { color: var(--ink); font-weight: 700; }
 @media (max-width: 900px) { .cs27 .pp-steps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+/* ================= About ================= */
+.cs27 .about-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 6vw; align-items: center; }
+.cs27 .facts { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cs27 .facts li { font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+.cs27 .facts b { color: var(--accent); }
+.cs27 .about-portrait { position: relative; margin: 0; aspect-ratio: 4/5; background: #fff; padding: 12px 12px 54px; box-shadow: 0 24px 50px rgba(20,20,40,.14); rotate: 2deg; }
+.cs27 .about-portrait img { object-fit: cover; padding: 12px 12px 54px; }
+.cs27 .about-portrait figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--hand); font-size: 22px; color: #3d331d; }
+.cs27 .rows { border-top: 1px solid var(--line); margin-top: 34px; }
+.cs27 .row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4vw; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.cs27 .row .when { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); padding-top: 8px; }
+.cs27 .row h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cs27 .row .now { font-family: var(--sans); font-weight: 700; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
+.cs27 .row .sub { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.cs27 .row .body { margin-top: 14px; }
+.cs27 .row .more { font-size: 14px; color: var(--accent); }
+.cs27 .photos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 6vh; }
+.cs27 .photos figure { position: relative; margin: 0; aspect-ratio: 4/5; background: #fff; box-shadow: 0 14px 30px rgba(20,20,40,.12); rotate: var(--r); transition: rotate .4s ease, translate .4s ease; }
+.cs27 .photos figure img { object-fit: cover; padding: 8px 8px 30px; }
+.cs27 .photos figure:hover { rotate: 0deg; translate: 0 -6px; }
+@media (max-width: 900px) {
+  .cs27 .about-head { grid-template-columns: 1fr; }
+  .cs27 .about-portrait { max-width: 300px; }
+  .cs27 .row { grid-template-columns: 1fr; gap: 8px; }
+  .cs27 .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.cs27 .about-head h1 { font-size: clamp(44px, 5.6vw, 88px); }
+@media (max-width: 900px) {
+  .cs27 .about-portrait { padding-bottom: 46px; }
+  .cs27 .about-portrait img { padding-bottom: 46px; }
+  .cs27 .about-portrait figcaption { font-size: 18px; bottom: 12px; }
+}
