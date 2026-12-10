@@ -1,0 +1,24 @@
+/* Side Quests: dark 2027 nav and footer. Content inside keeps its own styles. */
+.qs27 {
+  --qbg: #0b0b0c; --qink: #ececec; --qmuted: #9a9a9a; --qline: #26272a; --qred: #ED1C24;
+  --serif: var(--font-instrument), serif; --sans: var(--font-sans), sans-serif; --display: var(--font-archivo), sans-serif;
+}
+body:has(.qs27) { background: #0b0b0c; }
+.qs27 > .qprogress { position: fixed; left: 0; top: 0; height: 2px; width: 100%; transform-origin: left; transform: scaleX(0); background: var(--qred); z-index: 61; }
+.qs27 > .qnav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center; padding: 16px 5vw; font-family: var(--sans); font-size: 14px; color: var(--qink); background: color-mix(in srgb, var(--qbg) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.qs27 > .qnav a { color: inherit; text-decoration: none; }
+.qs27 > .qnav .links { display: flex; gap: 28px; }
+.qs27 > .qnav .back { color: var(--qmuted); }
+.qs27 > .qnav a:hover { color: #fff; }
+.qs27 > .qnav a:focus-visible, .qs27 > .qfoot a:focus-visible { outline: 2px solid var(--qred); outline-offset: 3px; }
+.qs27 > .qfoot { position: relative; overflow: hidden; margin-top: 10vh; border-top: 1px solid var(--qline); padding: 10vh 6vw 8vh; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 4vw; align-items: end; color: var(--qink); font-family: var(--sans); }
+.qs27 > .qfoot .big { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(36px, 4.4vw, 70px); letter-spacing: -.03em; line-height: .95; }
+.qs27 > .qfoot .big em { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--qred); letter-spacing: 0; }
+.qs27 > .qfoot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; position: relative; z-index: 1; }
+.qs27 > .qfoot ul a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #3a3b40; }
+.qs27 > .qfoot ul a:hover { text-decoration-color: var(--qred); }
+.qs27 > .qfoot .qspill { position: absolute; right: 5vw; bottom: -80px; width: min(320px, 58vw); height: auto; pointer-events: none; opacity: .55; }
+@media (max-width: 900px) {
+  .qs27 > .qnav .links a:not(.cta) { display: none; }
+  .qs27 > .qfoot { grid-template-columns: 1fr; }
+}
