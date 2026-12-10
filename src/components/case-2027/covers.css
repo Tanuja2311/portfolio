@@ -20,3 +20,11 @@
 }
 .cv.quick { --k: .5; }
 .cv .cv-serif { font-family: var(--serif); }
+.cv .cv-halves { display: none; }
+@media (max-width: 700px) {
+  .cover.cv { aspect-ratio: auto !important; }
+  .cover.cv .cv-wide { display: none; }
+  .cover.cv .cv-halves { display: flex; flex-direction: column; }
+  .cover.cv .cv-halves svg { position: static; width: 100%; height: auto; display: block; }
+  .cover.cv .cv-halves svg + svg { border-top: 1px dashed var(--line); }
+}

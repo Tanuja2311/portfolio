@@ -21,6 +21,25 @@ const CARD_VIEW: Record<Kind, string> = {
   wren: "790 110 760 760",
 };
 
+// Phones: each cover splits into its "before" and "after" halves, stacked, so labels stay readable.
+const HALVES: Record<Kind, [string, string]> = {
+  rewards: ["90 40 720 830", "812 50 690 800"],
+  myrcloud: ["90 50 680 760", "845 50 670 760"],
+  dossier: ["85 50 680 760", "845 50 670 760"],
+  urbanpark: ["230 55 420 800", "790 150 600 590"],
+  wren: ["80 50 720 740", "800 50 720 740"],
+};
+
+function Clipped({ view, id, children }: { view: string; id: string; children: ReactNode }) {
+  const v = view.split(" ").map(Number);
+  return (
+    <>
+      <defs><clipPath id={id}><rect x={v[0]} y={v[1]} width={v[2]} height={v[3]} /></clipPath></defs>
+      <g clipPath={`url(#${id})`}>{children}</g>
+    </>
+  );
+}
+
 function Stage({ label, kind, card, children }: { label: string; kind: Kind; card?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [play, setPlay] = useState(!!card); // cards start on their finished frame
@@ -47,17 +66,26 @@ function Stage({ label, kind, card, children }: { label: string; kind: Kind; car
     io.observe(el);
     return () => io.disconnect();
   }, [card]);
-  const vb = CARD_VIEW[kind].split(" ").map(Number);
+  const cls = `${card ? "cv cv-card quick" : "cover cv"}${play ? " play" : ""}`;
+  if (card) {
+    return (
+      <div ref={ref} className={cls} role="img" aria-label={label}>
+        <svg key={run} viewBox={CARD_VIEW[kind]} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <Clipped view={CARD_VIEW[kind]} id={`cv-clip-${kind}`}>{children}</Clipped>
+        </svg>
+      </div>
+    );
+  }
   return (
-    <div ref={ref} className={`${card ? "cv cv-card quick" : "cover cv"}${play ? " play" : ""}`} role="img" aria-label={label}>
-      <svg key={run} viewBox={card ? CARD_VIEW[kind] : "0 0 1600 900"} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        {card ? (
-          <>
-            <defs><clipPath id={`cv-clip-${kind}`}><rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} /></clipPath></defs>
-            <g clipPath={`url(#cv-clip-${kind})`}>{children}</g>
-          </>
-        ) : children}
-      </svg>
+    <div ref={ref} className={cls} role="img" aria-label={label}>
+      <svg className="cv-wide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">{children}</svg>
+      <div className="cv-halves" aria-hidden="true">
+        {HALVES[kind].map((v, i) => (
+          <svg key={v} viewBox={v} preserveAspectRatio="xMidYMid meet">
+            <Clipped view={v} id={`cv-half-${kind}-${i}`}>{children}</Clipped>
+          </svg>
+        ))}
+      </div>
     </div>
   );
 }
