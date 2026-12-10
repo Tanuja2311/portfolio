@@ -5,24 +5,58 @@
 // All screens here are simplified recreations, not product screenshots.
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import "./covers.css";
 
-type Kind = "rewards" | "myrcloud" | "dossier" | "urbanpark";
+export type Kind = "rewards" | "myrcloud" | "dossier" | "urbanpark";
 
-const d = (s: number) => ({ transitionDelay: `${s}s` }) as CSSProperties;
+// Delays scale with --k, so the homepage strip can replay the same story faster.
+const d = (s: number) => ({ transitionDelay: `calc(${s}s * var(--k, 1))` }) as CSSProperties;
 
-function Stage({ label, children }: { label: string; children: ReactNode }) {
+// Where each story's "after" half sits, for the square image slot on the homepage strip.
+const CARD_VIEW: Record<Kind, string> = {
+  rewards: "812 50 690 800",
+  myrcloud: "845 50 670 760",
+  dossier: "845 50 670 760",
+  urbanpark: "215 40 1170 840",
+};
+
+function Stage({ label, kind, card, children }: { label: string; kind: Kind; card?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(!!card); // cards start on their finished frame
+  const [run, setRun] = useState(0);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (card) {
+      // Replay the build whenever the card is hovered or focused.
+      const host = el.closest<HTMLElement>(".card");
+      if (!host || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let raf = 0;
+      const replay = () => {
+        cancelAnimationFrame(raf);
+        setPlay(false);
+        setRun((r) => r + 1);
+        raf = requestAnimationFrame(() => requestAnimationFrame(() => setPlay(true)));
+      };
+      host.addEventListener("mouseenter", replay);
+      host.addEventListener("focus", replay);
+      return () => { cancelAnimationFrame(raf); host.removeEventListener("mouseenter", replay); host.removeEventListener("focus", replay); };
+    }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPlay(true); io.disconnect(); } }, { threshold: 0.35 });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [card]);
+  const vb = CARD_VIEW[kind].split(" ").map(Number);
   return (
-    <div ref={ref} className={`cover cv${play ? " play" : ""}`} role="img" aria-label={label}>
-      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">{children}</svg>
+    <div ref={ref} className={`${card ? "cv cv-card quick" : "cover cv"}${play ? " play" : ""}`} role="img" aria-label={label}>
+      <svg key={run} viewBox={card ? CARD_VIEW[kind] : "0 0 1600 900"} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        {card ? (
+          <>
+            <defs><clipPath id={`cv-clip-${kind}`}><rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} /></clipPath></defs>
+            <g clipPath={`url(#cv-clip-${kind})`}>{children}</g>
+          </>
+        ) : children}
+      </svg>
     </div>
   );
 }
@@ -258,9 +292,9 @@ const LABELS: Record<Kind, string> = {
   urbanpark: "A driveway listing on a phone receives three verification layers, identity, vehicle and property, and becomes 3-layer verified.",
 };
 
-export function CaseCover({ kind }: { kind: Kind }) {
+export function CaseCover({ kind, card }: { kind: Kind; card?: boolean }) {
   return (
-    <Stage label={LABELS[kind]}>
+    <Stage label={LABELS[kind]} kind={kind} card={card}>
       {kind === "rewards" && <Rewards />}
       {kind === "myrcloud" && <MyRCloud />}
       {kind === "dossier" && <Dossier />}

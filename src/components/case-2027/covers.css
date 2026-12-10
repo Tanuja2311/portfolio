@@ -1,0 +1,21 @@
+/* Animated case study covers. Used on case pages (.cs27) and the homepage work strip (.h27). */
+.cv svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cv .cv-mono { font-family: var(--mono); font-size: 15px; letter-spacing: .12em; }
+.cv .cv-hand { font-family: var(--hand); }
+.cv .cv-sans { font-family: var(--sans); }
+.cv .pop, .cv .drop, .cv .fly, .cv .glow { transform-box: fill-box; transform-origin: center; }
+.cv .pop { opacity: 0; transform: translateY(18px) scale(.94); transition: opacity .45s ease, transform .7s cubic-bezier(.34,1.56,.64,1); }
+.cv .drop { opacity: 0; transform: translateY(-40px); transition: opacity .4s ease, transform .8s cubic-bezier(.34,1.56,.64,1); }
+.cv .fly { transition: opacity .6s ease; }
+.cv .glow { transition: opacity .4s ease; }
+.cv .strike { stroke-dashoffset: 1; transition: stroke-dashoffset .55s cubic-bezier(.65,0,.35,1); }
+.cv.play .pop, .cv.play .drop { opacity: 1; transform: none; }
+.cv.play .fly { opacity: .3; }
+.cv.play .glow { opacity: 0; }
+.cv.play .strike { stroke-dashoffset: 0; }
+/* In the homepage strip the timeline runs faster, since it replays on hover. */
+.cv.quick .pop, .cv.quick .drop { transition-duration: .35s, .5s; }
+@media (prefers-reduced-motion: reduce) {
+  .cv .pop, .cv .drop, .cv .fly, .cv .glow, .cv .strike { transition: none !important; }
+}
+.cv.quick { --k: .5; }

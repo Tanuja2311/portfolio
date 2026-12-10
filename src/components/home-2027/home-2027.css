@@ -212,3 +212,5 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 @media (prefers-reduced-motion: reduce) {
   .h27 .rise, .h27 .qc, .h27 .spill { transition: none; }
 }
+.h27 .card .img.has-cv { padding: 0; background: var(--paper); }
+.h27 .card .img .cv-card { position: absolute; inset: 0; }

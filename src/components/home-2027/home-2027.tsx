@@ -12,14 +12,15 @@ import Image from "next/image";
 import { track } from "@/lib/analytics";
 import "./home-2027.css";
 import { CoffeeRing } from "@/components/coffee-ring";
+import { CaseCover, type Kind } from "@/components/case-2027/covers";
 
 const CALENDLY = "https://calendly.com/tanuja375/30min";
 
-const WORK = [
-  { title: "Rewards & Recognition", tag: "ZingHR · Enterprise HR", headline: "Turned 13 years of one admin's diary into a system anyone can run.", href: "/work/rewards-and-recognition", img: "/images/rewards-recognition/hero.png", slug: "rewards-recognition" },
-  { title: "MyRCloud", tag: "Recruitment marketplace", headline: "Recruitment marketplace replacing Google Sheets for 600+ partners.", href: "/work/myrcloud", img: "/images/myrcloud/hero.png", slug: "myrcloud" },
-  { title: "Employee Dossier", tag: "Enterprise HR · Redesign", headline: "Redesigned ZingHR's employee record into a single, scannable page.", href: "/work/employee-dossier", img: "/images/employee-dossier/hero.png", slug: "employee-dossier" },
-  { title: "UrbanPark", tag: "Marketplace · MS thesis", headline: "A driveway rental platform designed around what homeowners actually fear.", href: "/work/urbanpark", img: "/images/urbanpark/hero.jpg", slug: "urbanpark" },
+const WORK: { title: string; tag: string; headline: string; href: string; img: string; slug: string; cover?: Kind }[] = [
+  { title: "Rewards & Recognition", tag: "ZingHR · Enterprise HR", headline: "Turned 13 years of one admin's diary into a system anyone can run.", href: "/work/rewards-and-recognition", img: "/images/rewards-recognition/hero.png", slug: "rewards-recognition", cover: "rewards" },
+  { title: "MyRCloud", tag: "Recruitment marketplace", headline: "Recruitment marketplace replacing Google Sheets for 600+ partners.", href: "/work/myrcloud", img: "/images/myrcloud/hero.png", slug: "myrcloud", cover: "myrcloud" },
+  { title: "Employee Dossier", tag: "Enterprise HR · Redesign", headline: "Redesigned ZingHR's employee record into a single, scannable page.", href: "/work/employee-dossier", img: "/images/employee-dossier/hero.png", slug: "employee-dossier", cover: "dossier" },
+  { title: "UrbanPark", tag: "Marketplace · MS thesis", headline: "A driveway rental platform designed around what homeowners actually fear.", href: "/work/urbanpark", img: "/images/urbanpark/hero.jpg", slug: "urbanpark", cover: "urbanpark" },
   { title: "The Wren Gala", tag: "Designed and built · Client", headline: "A charity gala website, designed and shipped in under two weeks.", href: "/built-with-ai/wren-gala", img: "/images/wren-gala/hero.png", slug: "wren-gala" },
 ];
 
@@ -373,7 +374,7 @@ export function Home2027() {
                     <div className="top"><b>{w.title}</b><span>{w.tag}</span></div>
                     <div className="body">
                       <div className="head"><h3>{w.headline}</h3><span className="more">Read case study →</span></div>
-                      <div className="img"><Image src={w.img} alt="" fill sizes="(max-width: 900px) 78vw, 300px" /></div>
+                      <div className={`img${w.cover ? " has-cv" : ""}`}>{w.cover ? <CaseCover kind={w.cover} card /> : <Image src={w.img} alt="" fill sizes="(max-width: 900px) 78vw, 300px" />}</div>
                     </div>
                   </Link>
                 ))}
