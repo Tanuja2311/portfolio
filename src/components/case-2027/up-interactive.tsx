@@ -41,17 +41,27 @@ export function SystemStack() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stack = t.querySelector<HTMLElement>(".stack3d")!;
     const layers = Array.from(t.querySelectorAll<HTMLElement>(".lay"));
+    const pin = t.querySelector<HTMLElement>(".pin")!;
+    const labels = Array.from(t.querySelectorAll<HTMLElement>(".laylabel"));
     let cp = 0, raf = 0, last = 0;
     const render = (p: number) => {
       const tilt = eio(seg(p, 0.04, 0.22)) * (1 - eio(seg(p, 0.7, 0.86)));
       const spread = eio(seg(p, 0.16, 0.42)) * (1 - eio(seg(p, 0.68, 0.84)));
       stack.style.transform = `rotateX(${tilt * 56}deg) rotateZ(${tilt * -30}deg) scale(${1 - tilt * 0.14})`;
-      const gap = innerWidth < 900 ? 90 : 130;
+      const gap = innerWidth < 900 ? 125 : 130;
       layers.forEach((el, i) => {
         el.style.transform = `translateZ(${(i - 1.5) * gap * spread}px)`;
-        const tag = el.querySelector<HTMLElement>(".tag");
-        if (tag) tag.style.opacity = String(eo(seg(spread, 0.6, 1)));
         if (i === 1 || i === 2) el.style.opacity = String(Math.min(1, spread * 1.6));
+      });
+      // Flat labels beside the stack, following each layer's projected position.
+      const pr = pin.getBoundingClientRect(), show = eo(seg(spread, 0.6, 1));
+      layers.forEach((el, i) => {
+        const lab = labels[i];
+        if (!lab) return;
+        const r = el.getBoundingClientRect();
+        const x = Math.min(r.right - pr.left + 18, pr.width - lab.offsetWidth - 12); // stay inside the scene
+        lab.style.transform = `translate(${x}px, ${r.top + r.height * 0.42 - pr.top}px)`;
+        lab.style.opacity = String(show);
       });
       const c = p < 0.22 ? 0 : p < 0.48 ? 1 : p < 0.76 ? 2 : 3;
       if (c !== last) { last = c; setCap(c); }
@@ -86,6 +96,9 @@ export function SystemStack() {
             </div>
           ))}
         </div>
+        <div className="laylabels" aria-hidden="true">
+          {["Primitives", "Semantic tokens", "Components", "Screen"].map((l) => <span key={l} className="laylabel">{l}</span>)}
+        </div>
         <div className="scene3d">
           <div className="stack3d" role="img" aria-label="The listing screen separates into four layers: colour primitives, semantic tokens, components and the finished screen."
             style={{ ["--up-brand" as string]: brand, ["--up-brand-soft" as string]: soft } as React.CSSProperties}>
@@ -94,13 +107,11 @@ export function SystemStack() {
                 <i key={`${r}-${s}`} style={{ background: `color-mix(in srgb, ${base} ${s}%, #ffffff)` }} />
               )))}
               <span className="lbl">9 ramps on a 10 to 100 scale · 95 primitives in all</span>
-              <span className="tag">Primitives</span>
             </div>
             <div className="lay l-sem">
               {SEMANTIC.map(([name, ref, isBrand]) => (
                 <div key={name}><span>{name}</span><b><i style={{ background: isBrand ? (ref === "brand.10" ? soft : brand) : "#b9b2a4" }} />{ref}</b></div>
               ))}
-              <span className="tag">Semantic tokens</span>
             </div>
             <div className="lay l-comp">
               <div className="ub">List your driveway</div>
@@ -108,7 +119,6 @@ export function SystemStack() {
               <div className="uin">Street address</div>
               <div className="ubadges"><span className="ubadge">ID verified</span><span className="ubadge">Vehicle</span><span className="ubadge">Property</span></div>
               <div className="utoggle" aria-hidden="true" />
-              <span className="tag">Components</span>
             </div>
             <div className="lay l-screen">
               <div className="ph2" />
@@ -119,7 +129,6 @@ export function SystemStack() {
                 <div className="row2"><span>Suggested range</span><b>from nearby listings</b></div>
                 <div className="ub" style={{ marginTop: "auto" }}>Publish listing</div>
               </div>
-              <span className="tag">Screen</span>
             </div>
           </div>
         </div>

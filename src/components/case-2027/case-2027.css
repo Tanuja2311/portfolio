@@ -546,3 +546,12 @@ body:has(.cs27) { padding-top: 0; background: #f2eee6; color: #151515; line-heig
 .cs27 .wcover { position: relative; aspect-ratio: 1 / .95; border-radius: 18px; overflow: hidden; background: var(--bg); }
 .cs27 .wcover .cv-card { position: absolute; inset: 0; }
 @media (max-width: 900px) { .cs27 .wcard { grid-template-columns: 1fr; } .cs27 .resume-doc object { height: 80vh; } }
+.cs27 .sys .pin { position: sticky; }
+.cs27 .laylabels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.cs27 .laylabel { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: 5px 10px 5px 0; border-radius: 999px; background: color-mix(in srgb, var(--bg) 88%, transparent); font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+.cs27 .laylabel::before { content: ""; width: 36px; height: 1px; background: var(--accent); }
+@media (max-width: 900px) { .cs27 .laylabels { display: none; } }
+@media (max-width: 900px) {
+  .cs27 .l-sem, .cs27 .l-comp { background: #fbf8f1; }
+  .cs27 .stack3d { width: 180px; height: 360px; }
+}
