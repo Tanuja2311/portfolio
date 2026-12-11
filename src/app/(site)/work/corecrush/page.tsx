@@ -13,6 +13,8 @@ const SECTIONS = [
 ];
 
 export const metadata: Metadata = {
+  // Old case study, not linked from the 2027 design: kept online, hidden from search.
+  robots: { index: false, follow: false },
   title: "CoreCrush",
   description:
     "Validating a fitness app for gym beginners through lean experiments, not assumptions.",

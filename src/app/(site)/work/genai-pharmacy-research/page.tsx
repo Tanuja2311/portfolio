@@ -12,6 +12,8 @@ const SECTIONS = [
 ];
 
 export const metadata: Metadata = {
+  // Old case study, not linked from the 2027 design: kept online, hidden from search.
+  robots: { index: false, follow: false },
   title:       "GenAI in Pharmacy Research",
   description: "GenAI in Pharmacy Research case study by Tanuja Bodas. Investigating pharmacy students' hesitation to use GenAI chatbots for academic research.",
   alternates:  { canonical: "/work/genai-pharmacy-research" },
