@@ -555,3 +555,17 @@ body:has(.cs27) { padding-top: 0; background: #f2eee6; color: #151515; line-heig
   .cs27 .l-sem, .cs27 .l-comp { background: #fbf8f1; }
   .cs27 .stack3d { width: 180px; height: 360px; }
 }
+
+/* ================= 404 and error ================= */
+.cs27 .nf { padding-block: 20vh 6vh; }
+.cs27 .nf-aside { margin: 14px 0 0; font-family: var(--hand); font-size: 26px; color: var(--muted); rotate: -1.5deg; }
+.cs27 .nf-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-bottom: 14vh; }
+.cs27 .nf-row { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: padding .3s cubic-bezier(.22,1,.36,1); }
+.cs27 .nf-row b { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.cs27 .nf-row span { color: var(--muted); font-size: 15px; }
+.cs27 .nf-row i { font-style: normal; color: var(--accent); }
+.cs27 .nf-row:hover, .cs27 .nf-row:focus-visible { padding-left: 12px; }
+.cs27 .nf-row:hover b, .cs27 .nf-row:focus-visible b { color: var(--accent); }
+.cs27 .nf-home { align-self: flex-start; margin-top: 34px; }
+.cs27 button.btn-link { font: inherit; cursor: pointer; }
+@media (max-width: 700px) { .cs27 .nf-row { grid-template-columns: minmax(0, 1fr) auto; } .cs27 .nf-row span { grid-column: 1 / -1; grid-row: 2; } }
