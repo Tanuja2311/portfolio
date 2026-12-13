@@ -448,6 +448,7 @@ export function Home2027() {
               <li>Ferrari loyalist, <em>yes, still</em></li>
               <li>reads maps for fun, <em>unironically</em></li>
               <li>keeps kalanchoes alive <em>(mostly)</em></li>
+              <li>petitioning to standardize faucets worldwide, <em>getting burnt by hot water is bad UX</em></li>
             </ul>
             <div className="someday">
               <svg viewBox="0 0 26 26" aria-hidden="true"><path className="rough" d="M4 5 L22 4 L21 22 L5 21 Z" fill="none" stroke="#2a48d4" strokeWidth="2" strokeLinejoin="round" /></svg>
