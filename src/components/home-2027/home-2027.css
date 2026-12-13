@@ -214,3 +214,15 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 }
 .h27 .card .img.has-cv { padding: 0; background: var(--paper); }
 .h27 .card .img .cv-card { position: absolute; inset: 0; }
+
+/* Off the clock: the faucet petition */
+.h27 .otc li.pet { position: relative; }
+.h27 .petition { margin-left: 10px; vertical-align: 2px; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .02em; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; transition: background .25s ease, color .25s ease, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.h27 .petition:hover { background: var(--accent); color: #fff; }
+.h27 .petition:active { transform: scale(.94); }
+.h27 .petition:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.h27 .petition.signed { background: var(--accent); color: #fff; animation: pet-pop .5s cubic-bezier(.34,1.56,.64,1); }
+.h27 .petition-thanks { display: block; height: 0; overflow: visible; font-family: var(--hand); font-size: 24px; color: var(--accent); opacity: 0; transform: translateY(-6px) rotate(-1.5deg); transition: opacity .4s ease, transform .5s cubic-bezier(.22,1,.36,1); }
+.h27 .petition-thanks.show { height: auto; margin-top: 6px; opacity: 1; transform: translateY(0) rotate(-1.5deg); }
+@keyframes pet-pop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .h27 .petition, .h27 .petition-thanks { transition: none; } .h27 .petition.signed { animation: none; } }

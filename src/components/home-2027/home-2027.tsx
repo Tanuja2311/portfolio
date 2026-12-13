@@ -6,7 +6,7 @@
 // All scroll motion is driven by one requestAnimationFrame loop, reversible, and switched off
 // for people who prefer reduced motion.
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { track } from "@/lib/analytics";
@@ -37,6 +37,38 @@ const SKETCH = [
   "M352 306 H492 V346 H352 Z M392 326 H452",
 ];
 const BAR_HEIGHTS = [0.45, 0.62, 0.5, 0.78, 0.7, 0.92, 0.58];
+
+// Off the clock: a mock petition. Signing is remembered on this device only; there's no count,
+// because there's no database behind it and a number would be made up.
+const PETITION_KEY = "tb_faucet_petition";
+
+function Petition() {
+  const [signed, setSigned] = useState(false);
+  const [thanked, setThanked] = useState(false);
+  useEffect(() => {
+    try {
+      // Read the saved signature after mount, so server and client render the same first frame.
+      if (localStorage.getItem(PETITION_KEY) === "1") requestAnimationFrame(() => setSigned(true));
+    } catch {}
+  }, []);
+  const sign = () => {
+    if (signed) { setThanked(true); return; }
+    setSigned(true);
+    setThanked(true);
+    try { localStorage.setItem(PETITION_KEY, "1"); } catch {}
+    track("petition_sign", { petition: "faucets" });
+  };
+  return (
+    <>
+      <button type="button" className={`petition${signed ? " signed" : ""}`} onClick={sign} aria-pressed={signed}>
+        {signed ? "signed ✓" : "sign the petition"}
+      </button>
+      <span className={`petition-thanks${thanked ? " show" : ""}`} role="status" aria-live="polite">
+        {thanked ? "Thank you for signing the petition." : ""}
+      </span>
+    </>
+  );
+}
 
 export function Home2027() {
   const root = useRef<HTMLDivElement>(null);
@@ -448,7 +480,7 @@ export function Home2027() {
               <li>Ferrari loyalist, <em>yes, still</em></li>
               <li>reads maps for fun, <em>unironically</em></li>
               <li>keeps kalanchoes alive <em>(mostly)</em></li>
-              <li>petitioning to standardize faucets worldwide, <em>getting burnt by hot water is bad UX</em></li>
+              <li className="pet">petitioning to standardize faucets worldwide, <em>getting burnt by hot water is bad UX</em> <Petition /></li>
             </ul>
             <div className="someday">
               <svg viewBox="0 0 26 26" aria-hidden="true"><path className="rough" d="M4 5 L22 4 L21 22 L5 21 Z" fill="none" stroke="#2a48d4" strokeWidth="2" strokeLinejoin="round" /></svg>
