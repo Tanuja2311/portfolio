@@ -226,3 +226,26 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 .h27 .petition-thanks.show { height: auto; margin-top: 6px; opacity: 1; transform: translateY(0) rotate(-1.5deg); }
 @keyframes pet-pop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .h27 .petition, .h27 .petition-thanks { transition: none; } .h27 .petition.signed { animation: none; } }
+
+/* What keeps me up at night: the 3:07 am sketch */
+.h27 .mini.night .awake { display: block; width: 100%; height: auto; margin: -6px 0 14px; }
+.h27 .awake .hand, .h27 .mini .hand { font-family: var(--hand); }
+.h27 .awake .clock { font-family: var(--mono); font-size: 12px; font-weight: 700; fill: #c4302b; }
+.h27 .awake .colon { animation: k-colon 1s steps(1) infinite; }
+.h27 .awake .blink { transform-box: fill-box; transform-origin: center; animation: k-blink 4.6s infinite; }
+.h27 .awake .th { fill: #2a48d4; opacity: 0; animation: k-think 9s infinite; }
+.h27 .awake .th2 { animation-delay: 3s; }
+.h27 .awake .th3 { animation-delay: 6s; }
+.h27 .awake .tb { animation: k-bub 3s infinite; }
+.h27 .awake .tb2 { animation-delay: .25s; }
+.h27 .mini a.more-q { display: inline-block; margin-top: 4px; font-size: 21px; color: var(--accent); text-decoration: none; transform: rotate(-1.5deg); transform-origin: left; transition: transform .3s ease; }
+.h27 .mini a.more-q:hover, .h27 .mini a.more-q:focus-visible { transform: rotate(-1.5deg) translateX(4px); text-decoration: underline; text-underline-offset: 4px; }
+@keyframes k-colon { 50% { opacity: 0; } }
+@keyframes k-blink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.1); } 96% { transform: scaleY(1); } }
+@keyframes k-think { 0% { opacity: 0; transform: translateY(4px); } 6%, 30% { opacity: 1; transform: none; } 36%, 100% { opacity: 0; } }
+@keyframes k-bub { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .h27 .awake .colon, .h27 .awake .blink, .h27 .awake .tb { animation: none; }
+  .h27 .awake .th { animation: none; opacity: 0; }
+  .h27 .awake .th1 { opacity: 1; }
+}

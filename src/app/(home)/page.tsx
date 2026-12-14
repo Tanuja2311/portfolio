@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Home2027 } from "@/components/home-2027/home-2027";
+import { QUESTIONS } from "@/lib/side-quests";
 
 export const metadata: Metadata = {
   title: { absolute: "Tanuja Bodas | Senior Product Designer & Builder" },
@@ -89,7 +90,8 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Home2027 />
+      {/* The card shows two questions; the rest are on the page. */}
+      <Home2027 moreQuestions={Math.max(0, QUESTIONS.length - 2)} />
     </>
   );
 }

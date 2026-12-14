@@ -70,7 +70,59 @@ function Petition() {
   );
 }
 
-export function Home2027() {
+// "What keeps me up at night": me, wide awake at 3:07, thoughts cycling in a bubble.
+// Drawn with the same rough pencil filter as the rest of the page.
+function AwakeAt307() {
+  const ink = { fill: "none", stroke: "#151515", strokeWidth: 2.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg className="awake" viewBox="0 0 460 170" role="img" aria-label="A hand-drawn sketch of Tanuja lying in bed wide awake at 3:07 am, thoughts cycling in a bubble above her">
+      <g className="rough">
+        {/* window with the moon */}
+        <rect x="22" y="22" width="86" height="64" rx="4" {...ink} />
+        <path d="M65 22 V86 M22 54 H108" {...ink} strokeWidth={1.6} />
+        <path d="M44 33 a10 10 0 1 0 9 15 a8 8 0 1 1 -9 -15 z" fill="#f2b705" stroke="#151515" strokeWidth={1.6} />
+        <path d="M88 34 l2 4 m-4 -2 l4 0 M80 70 l1.5 3 m-3 -1.5 l3 0" {...ink} strokeWidth={1.4} />
+        {/* zzz, crossed out */}
+        <text x="132" y="62" className="hand" fontSize="24" fill="#8a857c">zzz</text>
+        <path d="M128 56 L170 50" stroke="#c4302b" strokeWidth={2.4} strokeLinecap="round" />
+        {/* bed */}
+        <path d="M118 140 H404 M118 140 V160 M404 140 V160 M120 128 H402" {...ink} />
+        <path d="M404 82 V160 M404 82 Q418 78 420 90 V160" {...ink} />
+        {/* blanket over me, feet bump on the left */}
+        <path d="M128 128 Q132 110 150 112 Q160 104 172 114 Q240 108 300 116 Q340 112 356 118 L360 128 Z" {...ink} fill="#fbf8f1" />
+        <path d="M190 116 Q230 122 270 117" {...ink} strokeWidth={1.4} />
+        {/* pillow, head, ponytail */}
+        <path d="M352 126 Q350 108 372 110 Q398 106 402 116 Q404 128 380 128 Z" {...ink} fill="#fbf8f1" />
+        <circle cx="374" cy="104" r="14" fill="#fbf8f1" stroke="#151515" strokeWidth={2.2} />
+        {/* hair, and the ponytail spilling over the pillow */}
+        <path d="M377 90.4 A14 14 0 0 1 386 112 Q382 101 377 90.4 Z" fill="#151515" stroke="#151515" strokeWidth={2} strokeLinejoin="round" />
+        <path d="M387 100 Q404 98 403 113 Q402 124 393 128 Q398 115 386 108 Z" fill="#151515" stroke="#151515" strokeWidth={1.6} strokeLinejoin="round" />
+        <circle cx="388" cy="102" r="3" fill="#2a48d4" stroke="#151515" strokeWidth={1.2} />
+        {/* eyes wide open, blinking now and then */}
+        <g className="blink">
+          <circle cx="368" cy="99" r="2.2" fill="#151515" />
+          <circle cx="377" cy="98" r="2.2" fill="#151515" />
+        </g>
+        <path d="M368 109 H376" {...ink} strokeWidth={1.8} />
+        {/* bedside table and the clock */}
+        <path d="M424 128 H454 M428 128 V160 M450 128 V160" {...ink} />
+        <rect x="422" y="104" width="34" height="22" rx="4" {...ink} strokeWidth={1.8} />
+        {/* thought bubble */}
+        <circle className="tb tb1" cx="356" cy="80" r="3" {...ink} strokeWidth={1.6} />
+        <circle className="tb tb2" cx="343" cy="66" r="5" {...ink} strokeWidth={1.6} />
+        <path d="M232 52 Q226 30 250 28 Q258 12 282 18 Q300 6 318 18 Q342 14 340 36 Q352 52 330 58 Q320 70 296 64 Q276 74 258 64 Q232 70 232 52 Z" {...ink} fill="#fbf8f1" strokeWidth={1.8} />
+      </g>
+      <text x="439" y="120" textAnchor="middle" className="clock">3<tspan className="colon">:</tspan>07</text>
+      <g className="thoughts" fontSize="26">
+        <text className="th th1 hand" x="286" y="50" textAnchor="middle">?</text>
+        <text className="th th2 hand" x="286" y="50" textAnchor="middle">AI?</text>
+        <text className="th th3 hand" x="286" y="50" textAnchor="middle">c / k ?</text>
+      </g>
+    </svg>
+  );
+}
+
+export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -168,7 +220,7 @@ export function Home2027() {
       // The hand-drawn "boil": only touch the filter when its seed actually changes (every 120ms),
       // and only while the sketchy lines are on screen. Writing it every frame redrew every rough line.
       const seed = 1 + (Math.floor(now / 120) % 5);
-      if (seed !== lastSeed && scrollY < work.offsetTop) { turb?.setAttribute("seed", String(seed)); lastSeed = seed; }
+      if (seed !== lastSeed && (scrollY < work.offsetTop || visible(quests.getBoundingClientRect()))) { turb?.setAttribute("seed", String(seed)); lastSeed = seed; }
       const k = reduce ? 1 : 0.1;
       const tw = progIn(welcome), th = prog(hook), tk = prog(workTrack);
       // Nothing scrolled and the easing has settled: skip the rest of the frame.
@@ -460,11 +512,14 @@ export function Home2027() {
               <div className="ep-row"><span>Ep 0 to Ep 8</span><span className="go">Lights out. Watch the finale →</span></div>
             </Link>
             <div className="side qc">
-              <div className="mini">
+              <div className="mini night">
+                <AwakeAt307 />
                 <div className="lab">What keeps me up at night</div>
                 <p className="qq">Are we losing empathy as we design with AI?</p>
                 <p className="qq">Why is candy &ldquo;kandy&rdquo; but Cindy &ldquo;sindy&rdquo;?</p>
-                <Link href="/side-quests/keeps-me-up-at-night">All the questions →</Link>
+                <Link className="more-q hand" href="/side-quests/keeps-me-up-at-night">
+                  {moreQuestions > 0 ? `${moreQuestions} more, if you can't sleep either →` : "if you can't sleep either →"}
+                </Link>
               </div>
               <div className="mini">
                 <div className="lab">Next up</div>
