@@ -115,7 +115,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* No global smooth scrolling: it turned back-button scroll restoration into a long glide.
+     Smooth scrolling is added only for same-page jump links (src/components/smooth-anchors.tsx). */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

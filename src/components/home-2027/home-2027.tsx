@@ -160,7 +160,7 @@ export function Home2027() {
     // Progress from the moment a section enters at the bottom of the screen to the end of its pin.
     const progIn = (s: HTMLElement) => clamp((innerHeight - s.getBoundingClientRect().top) / s.offsetHeight);
     const sm = { w: 0, h: 0, k: 0 };
-    let lastSeed = -1, lastKey = NaN, still = 0;
+    let lastSeed = -1, lastKey = NaN, still = 0, lastY = scrollY;
     const visible = (r: DOMRect, m = 0) => r.bottom > -m && r.top < innerHeight + m;
 
     const frame = (now: number) => {
@@ -177,9 +177,14 @@ export function Home2027() {
       still = key === lastKey && settled ? still + 1 : 0;
       lastKey = key;
       if (!reduce && still > 2) { raf = requestAnimationFrame(frame); return; }
-      sm.w += (tw - sm.w) * k;
-      sm.h += (th - sm.h) * k;
-      sm.k += (tk - sm.k) * k;
+      // A jump (back button, reload mid-page, a jump link landing) snaps every scene to where it
+      // belongs instead of easing from where it was, so the work strip doesn't slide across.
+      const jumped = Math.abs(scrollY - lastY) > innerHeight * 1.5;
+      lastY = scrollY;
+      const ease = jumped ? 1 : k;
+      sm.w += (tw - sm.w) * ease;
+      sm.h += (th - sm.h) * ease;
+      sm.k += (tk - sm.k) * ease;
 
       // "you came for the work." rises word by word while the section slides into view
       // (it pins at about 0.59), so the screen is never empty; "fair." lands once it's pinned.

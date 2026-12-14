@@ -4,6 +4,7 @@ import { DM_Serif_Display, DM_Sans, Instrument_Serif, Archivo, Caveat, JetBrains
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import "./globals.css";
+import { SmoothAnchors } from "@/components/smooth-anchors";
 
 const dmSerif = DM_Serif_Display({
   weight:   "400",
@@ -103,6 +104,7 @@ export default function RootLayout({
     >
       <body style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }} suppressHydrationWarning={true}>
         <a href="#main-content" className="skip-link">Skip to main content</a>
+        <SmoothAnchors />
         {children}
         <Analytics />
         <GoogleAnalytics />
