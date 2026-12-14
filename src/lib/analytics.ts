@@ -8,6 +8,7 @@
 //   book_call           "Book a call" / "say hey" clicked  { location }
 //   resume_download     resume link clicked               { location }
 //   petition_sign       signed the faucet petition (Off the clock) { petition }
+//   dm_open / dm_send   opened / sent the "drop a message" panel  { page }
 //   vault_request       visitor asked for a personal link   { project }
 //   vault_unlock        full case study unlocked with the password { project, method }
 
