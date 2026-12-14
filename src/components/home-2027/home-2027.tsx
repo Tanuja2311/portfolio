@@ -502,7 +502,6 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
                 <div className="lab">02 / Side quests</div>
                 <h2 id="h27-q-title">what I build<br /><em>on weekends.</em></h2>
                 <div className="aside hand">a.k.a. my unhinged mental commentary ↓</div>
-                <p>No brief, no stakeholders, no good reason. Released like a diary, failures included.</p>
               </div>
             <Link className="series qc" href="/side-quests/monaco-2022" onClick={() => track("side_quest_open", { series: "monaco-2022" })}>
               <div className="meta"><span>Series 01 · 9 episodes</span><span>Complete</span></div>
@@ -514,6 +513,7 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
             </Link>
             </div>
             <div className="side qc">
+              <p className="q-intro">No brief, no stakeholders, no good reason. Released like a diary, failures included.</p>
               <div className="mini night">
                 <AwakeAt307 />
                 <div className="lab">What keeps me up at night</div>
@@ -541,7 +541,6 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
             <ul>
               <li>Ferrari loyalist, <em>yes, still</em></li>
               <li>reads maps for fun, <em>unironically</em></li>
-              <li>keeps kalanchoes alive <em>(mostly)</em></li>
               <li className="pet">petitioning to standardize faucets worldwide, <em>getting burnt by hot water is bad UX</em> <Petition /></li>
             </ul>
             <div className="someday">
