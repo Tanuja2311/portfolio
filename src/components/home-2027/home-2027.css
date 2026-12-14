@@ -127,13 +127,14 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 
 /* ---------- Side quests ---------- */
 .h27 .quests { background: var(--bg); color: var(--ink); padding: 16vh 8vw 14vh; position: relative; z-index: 6; }
-.h27 .q-head { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: 24px; align-items: end; margin-bottom: 44px; } /* same columns as .q-grid, so the intro lines up with the cards */
+.h27 .q-head { margin-bottom: 40px; }
 .h27 .q-head .lab { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .h27 .q-head h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(44px,6vw,96px); letter-spacing: -.03em; line-height: .95; }
 .h27 .q-head h2 em { font-family: var(--serif); font-weight: 400; color: var(--accent); }
 .h27 .q-head .aside { display: inline-block; margin-top: 16px; font-size: clamp(22px,2vw,28px); color: var(--accent); transform: rotate(-2deg); transform-origin: left; }
-.h27 .q-head p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 380px; }
-.h27 .q-grid { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: 24px; }
+.h27 .q-head p { margin: 26px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 420px; }
+.h27 .q-grid { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: 24px; align-items: start; }
+.h27 .q-grid > .side { margin-top: 30px; } /* level with "what I build", below the small label */
 .h27 .qc { opacity: 0; transform: translateY(40px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
 .h27 .quests.in .qc { opacity: 1; transform: none; }
 .h27 .quests.in .qc:nth-child(2) { transition-delay: .12s; }
@@ -187,7 +188,8 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
-  .h27 .q-head, .h27 .q-grid, .h27 .foot { grid-template-columns: 1fr; }
+  .h27 .q-grid, .h27 .foot { grid-template-columns: 1fr; }
+  .h27 .q-grid > .side { margin-top: 0; }
   .h27 .hero { grid-template-columns: 1fr; padding-top: 96px; }
   .h27 .polas { height: 300px; }
   .h27 .pola { width: 150px; padding: 8px 8px 40px; }

@@ -494,15 +494,16 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
 
         {/* Side quests */}
         <section className="quests" id="quests" aria-labelledby="h27-q-title">
-          <div className="q-head">
-            <div>
-              <div className="lab">02 / Side quests</div>
-              <h2 id="h27-q-title">what I build<br /><em>on weekends.</em></h2>
-              <div className="aside hand">a.k.a. my unhinged mental commentary ↓</div>
-            </div>
-            <p>No brief, no stakeholders, no good reason. Released like a diary, failures included.</p>
-          </div>
+          {/* Two columns from the top: heading, intro and the Monaco card on the left;
+              the sketch card and Next up on the right, level with the heading. */}
           <div className="q-grid">
+            <div className="q-main">
+              <div className="q-head">
+                <div className="lab">02 / Side quests</div>
+                <h2 id="h27-q-title">what I build<br /><em>on weekends.</em></h2>
+                <div className="aside hand">a.k.a. my unhinged mental commentary ↓</div>
+                <p>No brief, no stakeholders, no good reason. Released like a diary, failures included.</p>
+              </div>
             <Link className="series qc" href="/side-quests/monaco-2022" onClick={() => track("side_quest_open", { series: "monaco-2022" })}>
               <div className="meta"><span>Series 01 · 9 episodes</span><span>Complete</span></div>
               <h3>Monaco GP 2022</h3>
@@ -511,6 +512,7 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
               <div className="lights" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <i className="light" key={i} />)}</div>
               <div className="ep-row"><span>Ep 0 to Ep 8</span><span className="go">Lights out. Watch the finale →</span></div>
             </Link>
+            </div>
             <div className="side qc">
               <div className="mini night">
                 <AwakeAt307 />
