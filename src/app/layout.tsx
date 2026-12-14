@@ -96,6 +96,8 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
+      // Next.js 16: lets in-page links scroll smoothly while page changes still open at the top instantly.
+      data-scroll-behavior="smooth"
       className={`${dmSerif.variable} ${dmSans.variable} ${instrumentSerif.variable} ${archivo.variable} ${caveat.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
