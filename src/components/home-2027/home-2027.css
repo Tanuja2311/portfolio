@@ -258,3 +258,18 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
   .h27 .awake .th { animation: none; opacity: 0; }
   .h27 .awake .th1 { opacity: 1; }
 }
+
+/* Side Quests preview on the homepage: the cards are a peek into the dark
+   Side Quests pages, so they use the same night palette and red accent. */
+.h27 .q-grid .mini { background: #111214; border-color: #111214; color: #ececec; }
+.h27 .q-grid .mini .lab { color: #8a8a8a; }
+.h27 .q-grid .mini li::before, .h27 .q-grid .mini a, .h27 .q-grid .mini a.more-q { color: #ff5a5f; }
+.h27 .q-grid .mini li { color: #d6d6d6; }
+.h27 .mini.night .awake [stroke="#151515"] { stroke: #e8e6e1; }
+.h27 .mini.night .awake [fill="#fbf8f1"] { fill: #1c1d20; }
+.h27 .mini.night .awake path[fill="#151515"] { fill: #050506; }
+.h27 .mini.night .awake circle[fill="#151515"] { fill: #e8e6e1; }
+.h27 .mini.night .awake text[fill="#8a857c"] { fill: #77746e; }
+.h27 .mini.night .awake .clock, .h27 .mini.night .awake [stroke="#c4302b"] { fill: #ff5a5f; }
+.h27 .mini.night .awake path[stroke="#c4302b"] { stroke: #ff5a5f; fill: none; }
+.h27 .mini.night .awake .th { fill: #ff5a5f; }
