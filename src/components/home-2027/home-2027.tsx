@@ -401,7 +401,7 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
 
           <div className="polas rise d4">
             <figure className="pola p1">
-              <div className="ph"><Image src="/images/about/personal-5.jpg" alt="An evening at the river ghats in India" fill sizes="190px" /></div>
+              <div className="ph"><Image src="/images/about/back-home.jpg" alt="Tanuja smiling at Mumbai airport arrivals with a trolley piled high with suitcases and boxes" fill sizes="190px" /></div>
               <figcaption>back home</figcaption>
             </figure>
             <figure className="pola p2">
