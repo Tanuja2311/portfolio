@@ -91,9 +91,11 @@ export default function RewardsFull() {
         </div>
       </section>
 
-      <section className="s wrap" aria-label="Back to the public version">
-        <div className="narrow">
-          <p className="body">That&apos;s the product. The reasoning behind it, the jury and group models you can play with, and the cuts that didn&apos;t make it are in the <Link href="/work/rewards-and-recognition">public case study</Link>.</p>
+      <section className="wrap fv-end" aria-label="Where to next">
+        <p className="fv-end-line">That&apos;s the product. <em>The thinking behind it lives in the case study:</em> the jury model, the group logic you can play with, and the ideas that didn&apos;t make it.</p>
+        <div className="fv-end-actions">
+          <Link className="btn-link ghost" href="/work/rewards-and-recognition">← Back to the case study</Link>
+          <Link className="btn-link" href="/work/myrcloud">Next: MyRCloud →</Link>
         </div>
       </section>
     </>

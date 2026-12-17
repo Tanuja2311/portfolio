@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@/lib/analytics";
 import "./case-2027.css";
-import { CoffeeRing } from "@/components/coffee-ring";
+import { SiteFooter } from "@/components/site-footer";
 
 const CALENDLY = "https://calendly.com/tanuja375/30min";
 
@@ -30,8 +30,12 @@ export function CaseShell({ children }: { children: React.ReactNode }) {
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
       { threshold: 0.15 },
     );
-    el.querySelectorAll(".reveal").forEach((n) => io.observe(n));
-    return () => { removeEventListener("scroll", onScroll); io.disconnect(); };
+    const watch = () => el.querySelectorAll(".reveal:not(.in)").forEach((n) => io.observe(n));
+    watch();
+    // Content that appears later (e.g. the full version after unlocking) gets watched too
+    const mo = new MutationObserver(watch);
+    mo.observe(el, { childList: true, subtree: true });
+    return () => { removeEventListener("scroll", onScroll); io.disconnect(); mo.disconnect(); };
   }, []);
 
   return (
@@ -46,15 +50,7 @@ export function CaseShell({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
       <main id="main-content" tabIndex={-1} style={{ outline: "none" }}>{children}</main>
-      <footer className="foot">
-        <p className="big">let&apos;s build something <em>worth shipping.</em></p>
-        <ul>
-          <li><a href="mailto:tanuja375@gmail.com">tanuja375@gmail.com</a></li>
-          <li><a href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => track("book_call", { location: "case_footer" })}>Book a 30 minute call ↗</a></li>
-          <li><a href="https://www.linkedin.com/in/tanujabodas23/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-        </ul>
-        <CoffeeRing id="cs27-cup" className="spill" />
-      </footer>
+      <SiteFooter where="case" ringId="cs27-cup" />
     </div>
   );
 }

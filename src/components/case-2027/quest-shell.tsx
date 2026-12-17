@@ -7,7 +7,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { track } from "@/lib/analytics";
-import { CoffeeRing } from "@/components/coffee-ring";
+import { SiteFooter } from "@/components/site-footer";
 import "./quests-2027.css";
 
 const CALENDLY = "https://calendly.com/tanuja375/30min";
@@ -38,15 +38,7 @@ export function QuestShell({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
       <div id="main-content" tabIndex={-1} style={{ outline: "none" }}>{children}</div>
-      <footer className="qfoot">
-        <p className="big">let&apos;s build something <em>worth shipping.</em></p>
-        <ul>
-          <li><a href="mailto:tanuja375@gmail.com">tanuja375@gmail.com</a></li>
-          <li><a href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => track("book_call", { location: "quests_footer" })}>Book a 30 minute call ↗</a></li>
-          <li><a href="https://www.linkedin.com/in/tanujabodas23/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-        </ul>
-        <CoffeeRing id="qs27-cup" className="qspill" />
-      </footer>
+      <SiteFooter where="quests" className="qfoot" spillClass="qspill" ringId="qs27-cup" />
     </div>
   );
 }

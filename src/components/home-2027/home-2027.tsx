@@ -11,7 +11,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { track } from "@/lib/analytics";
 import "./home-2027.css";
-import { CoffeeRing } from "@/components/coffee-ring";
+import { SiteFooter } from "@/components/site-footer";
 import { CaseCover, type Kind } from "@/components/case-2027/covers";
 
 const CALENDLY = "https://calendly.com/tanuja375/30min";
@@ -556,17 +556,7 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
         </section>
       </main>
 
-      <footer className="foot">
-        <p className="big">let&apos;s build something <em>worth shipping.</em></p>
-        <ul>
-          <li><a href="mailto:tanuja375@gmail.com" onClick={() => track("book_call", { location: "footer_email" })}>tanuja375@gmail.com</a></li>
-          <li><a href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => track("book_call", { location: "footer" })}>Book a 30 minute call ↗</a></li>
-          <li><a href="https://www.linkedin.com/in/tanujabodas23/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-          <li><a href="https://github.com/Tanuja2311" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-        </ul>
-        <small>Designed and built by Tanuja Bodas.</small>
-        <CoffeeRing id="h27-cup" className="spill" />
-      </footer>
+      <SiteFooter where="home" ringId="h27-cup" />
     </div>
   );
 }
