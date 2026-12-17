@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CaseCover } from "@/components/case-2027/covers";
 import { CaseShell, NextProject } from "@/components/case-2027/chrome";
 import { DiaryHook, JuryModel, Groups } from "@/components/case-2027/rr-interactive";
+import { VaultCta } from "@/components/case-2027/vault-cta";
 
 const DESCRIPTION =
   "Rewards & Recognition case study by Tanuja Bodas. How one admin's 13-year diary became an award system any HR team could run.";
@@ -29,8 +30,9 @@ export default function RewardsAndRecognition() {
           <div><dt>Company</dt><dd>ZingHR, Mumbai · HRTech</dd></div>
         </dl>
         <CaseCover kind="rewards" />
-        <p className="nda">Screens here are blurred or recreated. <a href="/work/rewards-and-recognition/full">See the real screens →</a> (your email gets you a personal link)</p>
       </header>
+
+      <div className="wrap"><VaultCta place="top" /></div>
 
       {/* The problem */}
       <section className="s wrap" aria-labelledby="problem">
@@ -158,6 +160,8 @@ export default function RewardsAndRecognition() {
           <p className="body">The jury model is the decision I&apos;m proudest of. It meant stepping outside the product to see how recognition works in the real world, then translating that into a permission structure that felt natural instead of technical.</p>
         </div>
       </section>
+
+      <div className="wrap"><VaultCta place="end" /></div>
 
       <NextProject href="/work/myrcloud" title="MyRCloud" />
     </CaseShell>
