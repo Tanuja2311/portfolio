@@ -552,7 +552,7 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
             </div>
             <figure className="moka">
               <span className="tape" aria-hidden="true" />
-              <div className="ph">[photo: your moka pot]</div>
+              <div className="ph"><Image src="/images/about/moka-pot.jpg" alt="Tanuja's moka pot on the stove, lid open, coffee brewing" fill sizes="190px" /></div>
               <figcaption>latest toy. bought with adult money.</figcaption>
             </figure>
           </div>
