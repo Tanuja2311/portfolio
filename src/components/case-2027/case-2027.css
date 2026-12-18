@@ -178,7 +178,8 @@ body:has(.cs27) { padding-top: 0; background: #f2eee6; color: #151515; line-heig
   .cs27 .cards3, .cs27 .decision, .cs27 .pivot, .cs27 .impact, .cs27 .foot { grid-template-columns: 1fr; }
   .cs27 .roles { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .cs27 .cuts { grid-template-columns: 1fr 1fr; }
-  .cs27 .topnav .links a:not(.cta) { display: none; }
+  .cs27 .topnav .links { display: none; }
+  .cs27 .topnav { font-size: 15px; }
 }
 @media (max-width: 480px) { .cs27 .cuts { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {

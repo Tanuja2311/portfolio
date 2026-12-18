@@ -212,8 +212,9 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
   .h27 .prog { display: none; }
   .h27 .card .body { grid-template-columns: 1fr; }
   .h27 .card .img { margin: 0 16px 16px; min-height: 140px; }
-  .h27 .topnav { justify-content: flex-start; gap: 18px; font-size: 13px; }
-  .h27 .topnav .r { display: none; }
+  .h27 .topnav { justify-content: space-between; align-items: center; padding: 14px 6vw; font-size: 15px; }
+  .h27 .topnav > a:not(.mm-lead) { display: none; }
+  .h27 .topnav .mm-lead { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; }
   .h27 .otc .in { padding-right: 0; grid-template-columns: 1fr; }
   .h27 .someday { grid-column: 1; }
   .h27 .moka { position: relative; top: 0; margin: 28px 0 0 auto; }

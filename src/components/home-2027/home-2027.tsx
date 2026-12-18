@@ -12,6 +12,7 @@ import Image from "next/image";
 import { track } from "@/lib/analytics";
 import "./home-2027.css";
 import { SiteFooter } from "@/components/site-footer";
+import { MobileMenu } from "@/components/mobile-menu";
 import { CaseCover, type Kind } from "@/components/case-2027/covers";
 
 const CALENDLY = "https://calendly.com/tanuja375/30min";
@@ -379,11 +380,13 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
       </div>
 
       <nav className="topnav" aria-label="Main">
+        <a className="mm-lead" href="#main-content" onClick={(e) => { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }}>tanuja bodas</a>
         <a href="#work">work</a>
         <a href="#quests">side quests</a>
         <Link href="/about">about me</Link>
         <a href="/resume.pdf" onClick={() => track("resume_download", { location: "nav" })}>resume ↓</a>
         <a className="r" href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => track("book_call", { location: "nav" })}>say hey ↗</a>
+        <MobileMenu where="home" />
       </nav>
       <div className="prog" aria-hidden="true"><i><b /></i><span>0%</span></div>
       <nav aria-label="Skip"><a className="skip" href="#work" onClick={() => track("skip_to_work")}>Skip to work →</a></nav>

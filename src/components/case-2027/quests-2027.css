@@ -20,7 +20,8 @@ body:has(.qs27) { background: #0b0b0c; }
 .qs27 > .qfoot small { grid-column: 1 / -1; color: #8a8a8a; font-size: 12px; position: relative; z-index: 1; }
 .qs27 > .qfoot .qspill { position: absolute; right: 5vw; bottom: -80px; width: min(320px, 58vw); height: auto; pointer-events: none; opacity: .55; }
 @media (max-width: 900px) {
-  .qs27 > .qnav .links a:not(.cta) { display: none; }
+  .qs27 > .qnav .links { display: none; }
+  .qs27 > .qnav { font-size: 15px; }
   .qs27 > .qfoot { grid-template-columns: 1fr; }
 }
 

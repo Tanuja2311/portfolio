@@ -8,6 +8,7 @@ import Link from "next/link";
 import { track } from "@/lib/analytics";
 import "./case-2027.css";
 import { SiteFooter } from "@/components/site-footer";
+import { MobileMenu } from "@/components/mobile-menu";
 
 const CALENDLY = "https://calendly.com/tanuja375/30min";
 
@@ -48,6 +49,7 @@ export function CaseShell({ children }: { children: React.ReactNode }) {
           <Link href="/about">about me</Link>
           <a className="cta" href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={() => track("book_call", { location: "case_nav" })}>say hey ↗</a>
         </div>
+        <MobileMenu where="case" />
       </nav>
       <main id="main-content" tabIndex={-1} style={{ outline: "none" }}>{children}</main>
       <SiteFooter where="case" ringId="cs27-cup" />
