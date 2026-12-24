@@ -26,7 +26,7 @@ export default function RewardsFull() {
           <div><dt>Role</dt><dd>UX designer, sole designer</dd></div>
           <div><dt>Timeline</dt><dd>1.5 months, alongside a parallel project</dd></div>
           <div><dt>Platform</dt><dd>B2B SaaS, desktop web</dd></div>
-          <div><dt>In this version</dt><dd>12 screens across 5 roles</dd></div>
+          <div><dt>In this version</dt><dd>12 screens across 4 roles and the employee view</dd></div>
         </dl>
         <p className="nda">Please don&apos;t share these screens. <Link href="/work/rewards-and-recognition">Read the public version</Link> for the full narrative and the interactive models.</p>
       </header>

@@ -58,7 +58,7 @@ export default function RewardsAndRecognition() {
           <div className="lab">Research</div>
           <h2 id="research">Two tracks, <em>one brief.</em></h2>
           <p className="body">The brief was to replicate how award functions work in a corporate setting, starting from scratch.</p>
-          <p className="body"><strong>Primary:</strong> I tracked down and interviewed the admin, which uncovered the diary and calendar system, and mapped the workflows of all five user roles to understand what each person needed.</p>
+          <p className="body"><strong>Primary:</strong> I tracked down and interviewed the admin, which uncovered the diary and calendar system, and mapped the workflows of all four user roles, plus the employee view everyone shares, to understand what each person needed.</p>
           <p className="body"><strong>Secondary:</strong> I studied how real corporate award ceremonies and jury systems are structured, and analysed Darwinbox, Keka, Zoho and GreytHR to find existing patterns and the gaps between them.</p>
         </div>
       </section>
@@ -125,13 +125,13 @@ export default function RewardsAndRecognition() {
       {/* Solution */}
       <section className="s wrap" aria-labelledby="solution">
         <div className="lab">The solution</div>
-        <h2 id="solution">Six award types, <em>five roles.</em></h2>
+        <h2 id="solution">Six award types, <em>four roles.</em></h2>
         <div className="chips">
           {["Nomination-based", "Value-based", "Behavioural", "Team-based", "CEO on-spot", "Tenure-based (automatic)"].map((c) => <span className="chip" key={c}>{c}</span>)}
         </div>
+        <p className="roles-base reveal"><b>Everyone is an employee first:</b> badges received, points balance, the activity feed and the leaderboard. On top of that, four roles.</p>
         <div className="roles">
           <div className="role reveal"><b>Admin</b>Badges, certificates, award types, groups, budgets and the award calendar</div>
-          <div className="role reveal"><b>Employee</b>Badges received, points balance, activity feed and the leaderboard</div>
           <div className="role reveal"><b>Nominator</b>A multi-step wizard to nominate within their group scope</div>
           <div className="role reveal"><b>Department head</b>Pending approvals, team rankings, calendar and budget overview</div>
           <div className="role reveal"><b>CHRO</b>Final approval with live spend tracked against budget</div>
