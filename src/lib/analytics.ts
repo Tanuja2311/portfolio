@@ -10,6 +10,7 @@
 //   petition_sign       signed the faucet petition (Off the clock) { petition }
 //   dm_open / dm_send   opened / sent the "drop a message" panel  { page }
 //   vault_request       visitor asked for a personal link   { project }
+//   prototype_start / prototype_step / prototype_restart   R&R guided tour   { step }
 //   menu_open           opened the phone menu   { where }
 //   vault_cta_click     clicked a "See the real screens" card   { place: top | end }
 //   vault_unlock        full case study unlocked with the password { project, method }

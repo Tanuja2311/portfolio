@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { VaultImage } from "@/components/vault/vault";
+import { RrPrototype } from "@/components/vault/rr-prototype";
 
 // Full, real-screens version of Rewards & Recognition (behind the vault).
 // Screens are from the R&R Figma file; names and photos in them are placeholder data.
@@ -26,10 +27,19 @@ export default function RewardsFull() {
           <div><dt>Role</dt><dd>UX designer, sole designer</dd></div>
           <div><dt>Timeline</dt><dd>1.5 months, alongside a parallel project</dd></div>
           <div><dt>Platform</dt><dd>B2B SaaS, desktop web</dd></div>
-          <div><dt>In this version</dt><dd>12 screens across 4 roles and the employee view</dd></div>
+          <div><dt>In this version</dt><dd>A clickable tour and 12 real screens</dd></div>
         </dl>
         <p className="nda">Please don&apos;t share these screens. <Link href="/work/rewards-and-recognition">Read the public version</Link> for the full narrative and the interactive models.</p>
       </header>
+
+      <section className="s wrap" aria-labelledby="f-try">
+        <div className="narrow">
+          <div className="lab">Start here · a 60-second tour</div>
+          <h2 id="f-try">Click through the core loop: <em>schedule, nominate, approve, celebrate.</em></h2>
+          <p className="body">Four roles, one award, start to finish. It&apos;s a simplified version of the real product, enough to feel how the pieces connect. The real screens follow below.</p>
+        </div>
+        <RrPrototype />
+      </section>
 
       <section className="s wrap" aria-labelledby="f-diary">
         <div className="narrow">
