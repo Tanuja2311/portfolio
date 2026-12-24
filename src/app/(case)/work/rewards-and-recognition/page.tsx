@@ -81,7 +81,7 @@ export default function RewardsAndRecognition() {
           <div>
             <div className="num">02</div>
             <h3>The jury mental model</h3>
-            <p className="body">Five award types, three levels of nominators and a CHRO as final approver could easily feel like an arbitrary permission tree. Research into real award ceremonies gave me a model people already understand. Managers, product owners and heads of product act as preliminary judges who nominate within their scope. The CHRO is the final jury who makes the call.</p>
+            <p className="body">Six award types, three levels of nominators and a CHRO as final approver could easily feel like an arbitrary permission tree. Research into real award ceremonies gave me a model people already understand. Managers, product owners and heads of product act as preliminary judges who nominate within their scope. The CHRO is the final jury who makes the call.</p>
           </div>
           <JuryModel />
         </div>
