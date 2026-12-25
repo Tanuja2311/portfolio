@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CaseShell } from "@/components/case-2027/chrome";
 
 const DESCRIPTION =
-  "About Tanuja Bodas. Senior product designer and builder with 3.5 years at ZingHR, specializing in enterprise B2B design and design systems, who also builds and ships her own code. Based in India.";
+  "About Tanuja Bodas. Senior product designer and builder with 3.5 years at ZingHR, specializing in enterprise B2B design and design systems, who also builds and ships her own code. Based in India, open to work and available to join immediately.";
 
 export const metadata: Metadata = {
   title: "About",

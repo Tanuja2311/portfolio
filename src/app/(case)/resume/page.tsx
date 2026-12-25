@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CaseShell } from "@/components/case-2027/chrome";
 
-const DESCRIPTION = "Resume of Tanuja Bodas, senior product designer and builder.";
+const DESCRIPTION = "Resume of Tanuja Bodas, senior product designer and builder. Open to work and available to join immediately.";
 
 export const metadata: Metadata = {
   title: "Resume",

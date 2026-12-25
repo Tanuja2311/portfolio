@@ -2,6 +2,7 @@
 
 import { CoffeeRing } from "@/components/coffee-ring";
 import { track } from "@/lib/analytics";
+import { Availability } from "@/components/availability";
 
 export const CALENDLY = "https://calendly.com/tanuja375/30min";
 
@@ -16,7 +17,7 @@ export function SiteFooter({ where, className = "foot", spillClass = "spill", ri
   ringId: string;
 }) {
   return (
-    <footer className={className}>
+    <footer className={className} id="contact">
       <p className="big">let&apos;s build something <em>worth shipping.</em></p>
       <ul>
         <li><a href="mailto:tanuja375@gmail.com" onClick={() => track("book_call", { location: `${where}_footer_email` })}>tanuja375@gmail.com</a></li>
@@ -24,6 +25,7 @@ export function SiteFooter({ where, className = "foot", spillClass = "spill", ri
         <li><a href="https://www.linkedin.com/in/tanujabodas23/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
         <li><a href="https://github.com/Tanuja2311" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
       </ul>
+      <Availability className="foot-avail" detail />
       <small>Designed and built by Tanuja Bodas.</small>
       <CoffeeRing id={ringId} className={spillClass} />
     </footer>

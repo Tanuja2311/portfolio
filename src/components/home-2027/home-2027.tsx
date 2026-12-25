@@ -13,6 +13,7 @@ import { track } from "@/lib/analytics";
 import "./home-2027.css";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileMenu } from "@/components/mobile-menu";
+import { Availability } from "@/components/availability";
 import { CaseCover, type Kind } from "@/components/case-2027/covers";
 
 const CALENDLY = "https://calendly.com/tanuja375/30min";
@@ -395,6 +396,7 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
         {/* Hero */}
         <header className="hero">
           <div>
+            <Availability className="hero-avail rise d1" href="#contact" />
             <div className="eyebrow rise d1">Senior product designer &amp; builder</div>
             <div className="hey rise d2">hey, I&apos;m
               <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path className="rough" d="M2 8 Q 20 2, 38 8 T 74 8 T 110 8 T 146 8 T 198 7" fill="none" stroke="#2a48d4" strokeWidth="2.5" strokeLinecap="round" /></svg>

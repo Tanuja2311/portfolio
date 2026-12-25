@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     default:  "Tanuja Bodas | Senior Product Designer & Builder",
   },
   description:
-    "Tanuja Bodas is a senior product designer and builder who designs enterprise B2B platforms, design systems, and complex workflows, and builds and ships her own products in code.",
+    "Tanuja Bodas is a senior product designer and builder who designs enterprise B2B platforms, design systems, and complex workflows, and builds and ships her own products in code. Open to work and available to join immediately.",
   applicationName: "Tanuja Bodas",
   authors: [{ name: "Tanuja Bodas", url: "https://www.tanujabodas.com" }],
   creator: "Tanuja Bodas",
@@ -77,6 +77,8 @@ export const metadata: Metadata = {
     "Next.js",
     "TypeScript",
     "AI-assisted development",
+    "Product designer open to work",
+    "Senior product designer available immediately",
   ],
   openGraph: {
     siteName: "Tanuja Bodas",
@@ -87,7 +89,7 @@ export const metadata: Metadata = {
     card:        "summary_large_image",
     title:       "Tanuja Bodas | Senior Product Designer & Builder",
     description:
-      "Tanuja Bodas is a senior product designer and builder who designs enterprise B2B platforms, design systems, and complex workflows, and builds and ships her own products in code.",
+      "Tanuja Bodas is a senior product designer and builder who designs enterprise B2B platforms, design systems, and complex workflows, and builds and ships her own products in code. Open to work and available to join immediately.",
   },
 };
 

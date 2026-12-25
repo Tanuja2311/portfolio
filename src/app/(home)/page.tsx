@@ -5,18 +5,18 @@ import { QUESTIONS } from "@/lib/side-quests";
 export const metadata: Metadata = {
   title: { absolute: "Tanuja Bodas | Senior Product Designer & Builder" },
   description:
-    "Tanuja Bodas is a senior product designer and builder who designs enterprise B2B platforms, design systems, and complex workflows, and builds and ships her own products in code.",
+    "Tanuja Bodas is a senior product designer and builder who designs enterprise B2B platforms, design systems, and complex workflows, and builds and ships her own products in code. Open to work and available to join immediately.",
   alternates: { canonical: "/" },
   openGraph: {
     type:        "website",
     url:         "/",
     title:       "Tanuja Bodas | Senior Product Designer & Builder",
-    description: "Tanuja Bodas is a senior product designer and builder who designs enterprise B2B platforms, design systems, and complex workflows, and builds and ships her own products in code.",
+    description: "Tanuja Bodas is a senior product designer and builder who designs enterprise B2B platforms, design systems, and complex workflows, and builds and ships her own products in code. Open to work and available to join immediately.",
   },
   twitter: {
     card: "summary_large_image",
     title:       "Tanuja Bodas | Senior Product Designer & Builder",
-    description: "Senior product designer and builder. I design enterprise B2B products and design systems, and I build and ship my own products in code.",
+    description: "Senior product designer and builder. I design enterprise B2B products and design systems, and I build and ship my own products in code. Open to work, can join immediately.",
   },
 };
 
@@ -29,7 +29,7 @@ const jsonLd = {
     "@type": "Person",
     "name": "Tanuja Bodas",
     "jobTitle": ["Senior Product Designer", "Builder"],
-    "description": "Tanuja Bodas is a senior product designer and builder. She designs enterprise B2B products and design systems, and builds and ships her own products in React, TypeScript, and Next.js.",
+    "description": "Tanuja Bodas is a senior product designer and builder. She designs enterprise B2B products and design systems, and builds and ships her own products in React, TypeScript, and Next.js. She is open to work and available to join immediately, for senior product design or founding designer roles, remote, including US hours.",
     "hasOccupation": [
       { "@type": "Occupation", "name": "Senior Product Designer" },
       { "@type": "Occupation", "name": "Builder (design engineer)" },
