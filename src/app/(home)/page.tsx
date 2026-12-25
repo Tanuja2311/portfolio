@@ -29,7 +29,7 @@ const jsonLd = {
     "@type": "Person",
     "name": "Tanuja Bodas",
     "jobTitle": ["Senior Product Designer", "Builder"],
-    "description": "Tanuja Bodas is a senior product designer and builder. She designs enterprise B2B products and design systems, and builds and ships her own products in React, TypeScript, and Next.js. She is open to work and available to join immediately, for senior product design or founding designer roles, remote, including US hours.",
+    "description": "Tanuja Bodas is a senior product designer and builder. She designs enterprise B2B products and design systems, and builds and ships her own products in React, TypeScript, and Next.js. She is open to work and available to join immediately, for senior or founding product designer roles anywhere in the world, remote or with relocation.",
     "hasOccupation": [
       { "@type": "Occupation", "name": "Senior Product Designer" },
       { "@type": "Occupation", "name": "Builder (design engineer)" },
