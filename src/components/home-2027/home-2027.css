@@ -53,7 +53,6 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
 .h27 .pola:hover { transform: rotate(0deg) translateY(-8px) scale(1.03) !important; z-index: 5; }
 .h27 .p1 { left: 0; top: 40px; transform: rotate(-6deg); }
 .h27 .p2 { left: 150px; top: 0; transform: rotate(3deg); z-index: 2; }
-.h27 .p3 { left: 300px; top: 60px; transform: rotate(7deg); }
 .h27 .thats { position: absolute; left: 190px; top: 300px; color: var(--accent); font-size: 22px; }
 
 .h27 .lines { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 4vw; align-items: end; }
@@ -206,7 +205,6 @@ body:has(.h27) { padding-top: 0; background: #f2eee6; color: #151515; line-heigh
   .h27 .pola figcaption { font-size: 16px; bottom: 8px; }
   .h27 .p1 { left: 0; top: 30px; }
   .h27 .p2 { left: 130px; top: 0; }
-  .h27 .p3 { display: none; }
   .h27 .thats { left: 160px; top: 250px; font-size: 20px; }
   .h27 .skip { display: none; }
   .h27 .lines { grid-template-columns: 1fr; gap: 18px; }

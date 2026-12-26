@@ -413,10 +413,6 @@ export function Home2027({ moreQuestions = 0 }: { moreQuestions?: number }) {
               <div className="ph"><Image src="/images/about/portrait.jpeg" alt="Tanuja in her graduation cap and gown" fill sizes="190px" priority /></div>
               <figcaption>TJU, Philadelphia. class of &apos;25</figcaption>
             </figure>
-            <figure className="pola p3">
-              <div className="ph">[photo: desk or sketchbook]</div>
-              <figcaption>where every screen starts</figcaption>
-            </figure>
             <div className="thats hand" aria-hidden="true">that&apos;s me ↑</div>
           </div>
 
